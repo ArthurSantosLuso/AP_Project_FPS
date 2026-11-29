@@ -126,4 +126,14 @@ public sealed class HudDrumRotation : MonoBehaviour
         angle = Mathf.LerpUnclamped(startAngle, targetAngle, t);
         artwork.localRotation = restingRotation * Quaternion.Euler(0f, 0f, angle);
     }
+
+    private void LateUpdate() => KeepIconsUpright();
+
+    private void KeepIconsUpright()
+    {
+        if (artwork == null) return;
+        Quaternion upright = artwork.parent != null ? artwork.parent.rotation : Quaternion.identity;
+        foreach (Image icon in chamberIcons)
+            if (icon != null) icon.rectTransform.rotation = upright;
+    }
 }
