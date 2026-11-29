@@ -1,4 +1,5 @@
 <!-- markdownlint-disable-file MD033 -->
+<!-- markdownlint-disable-file MD034 -->
 
 # Technical Documentation
 
@@ -131,21 +132,21 @@ Auxiliates in the creation of all artistic parts of the game, including:
 Responsible* for Game design, Environment, VFX, Textures.
 
 Enviroment:
- - City Modules
- - Lights
- - Shaders for ambience
+ -City Modules
+ -Lights
+ -Shaders for ambience
 
 VFX:
- - Element effect
- - Shot effect
- - Damage effect
+ -Element effect
+ -Shot effect
+ -Damage effect
 
 Auxiliates in the creation of all artistic parts of the game, including:
 
- - Mood and Feel
- - Art Style
- - Character Design
- - Game UI
+ -Mood and Feel
+ -Art Style
+ -Character Design
+ -Game UI
 
 #### Rafael Martins - Artist
 
@@ -182,12 +183,27 @@ Auxiliates in the creation of all artistic parts of the game, including:
 
 ### 3.2 Accessing the Project and Tools
 <!-- Explain how a new team member obtains repository access and accesses the tools and shared resources needed for their role. -->
+In order ter get acess to the project, you will need to clone the repository from the [Github](https://github.com/ArthurSantosLuso/AP_Project_FPS) and be a collaborator in order to push changes to the repository.
+If you are an artist, you could choose any, licensed if applied, softwere of your preference. This also is applied to any code editing IDE for programmers.
+Resources such as builds, trailers and assets are avaliable on a shared [Google Drive](https://drive.google.com/drive/u/1/folders/1EUJEpw0Asv64og7xJG50XNy3cP_WM70M), you will need permission to edit the files.
 
 ### 3.3 Installing and Configuring the Environment
 <!-- Provide the steps to install and configure the development environment, including required settings and dependencies. -->
+- Download lastest [Unity Hub](https://docs.unity.com/en-us/hub/install-hub)
+- Inside Unity Hub, install Unity Editor version **6.3 LTS (6000.3.25f1)**
+- Open the project on Unity Hub
 
 ### 3.4 Getting the Project
 <!-- Explain how to clone, download, or otherwise obtain the project, including any required branches or submodules. -->
+#### Git bash
+
+After being added as collaborator, open the desired folder path on Git bash and insert the following command:
+
+"git clone https://github.com/ArthurSantosLuso/AP_Project_FPS"
+
+#### Github
+
+Download the zip of the project from the Github project repository of the latest commit.
 
 ### 3.5 Running the Project
 <!-- Give the steps required to open, build, and run the project for the first time. Include the expected result and common setup issues. -->
@@ -318,7 +334,6 @@ The following conventions must be followed when writing or modifying C# code. Co
   - -Z axis, front.
 
 - **Limits**
-  - 
 
 - **Import Settings**
   - Pivot has to be in contact of the ground and on origin of the world.
@@ -328,8 +343,6 @@ The following conventions must be followed when writing or modifying C# code. Co
     - <badge color="success">Correct</badge> `Chair Position:x0,y0,z0; Rotation:x0,y0,z0; Scale:x1,y1,z1`
     - <badge color="danger">Incorrect</badge> `Chair Position:x10,y-05,z0; Rotation:x0,y90,z0; Scale:x4,y3,z5`
   - There is **no negative** rotations for objects in the environment.
-  
-
 
 ### 5.4 Code and Design Standards
 <!-- Describe the coding standards, design patterns, architectural rules, and reusable approaches the team should follow. -->
