@@ -45,6 +45,9 @@ public class RevolverShot : Ability, IAmmoReceiver
         return data != null && _ammo.TryGetValue(data, out int amount) ? amount : 0;
     }
 
+    public int GetAmmo(BulletData data) =>
+        data != null && _ammo.TryGetValue(data, out int amount) ? amount : 0;
+
     /// <summary>
     /// Get the rotation of the shot.
     /// If it identifies a target, put the bullet rotation to the target direction.

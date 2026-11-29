@@ -7,6 +7,7 @@ public sealed class HudDrumRotation : MonoBehaviour
     [SerializeField] private RevolverShot revolver;
     [SerializeField] private RectTransform artwork;
     [SerializeField] private Image[] chamberIcons = new Image[6];
+    [SerializeField] private Image[] chamberFills = new Image[6];
     [SerializeField] private TMP_Text ammoNumber;
     [SerializeField, Min(0.01f)] private float rotationDuration = 0.16f;
 
@@ -22,6 +23,7 @@ public sealed class HudDrumRotation : MonoBehaviour
     private void OnEnable()
     {
         if (artwork == null || revolver == null) return;
+        ResolveFills();
         cylinderUI = GetComponent<RevolverCylinderUI>();
         restingRotation = artwork.localRotation;
         angle = startAngle = targetAngle = 0f;
@@ -43,6 +45,9 @@ public sealed class HudDrumRotation : MonoBehaviour
         if (artwork != null) artwork.localRotation = restingRotation;
         foreach (Image icon in chamberIcons)
             if (icon != null) { icon.sprite = null; icon.enabled = false; }
+        if (chamberFills != null)
+            foreach (Image fill in chamberFills)
+                if (fill != null) { fill.sprite = null; fill.enabled = false; }
         listening = false;
     }
 
@@ -64,8 +69,30 @@ public sealed class HudDrumRotation : MonoBehaviour
         for (int i = 0; i < chamberIcons.Length && i < chambers.Length; i++)
         {
             if (chamberIcons[i] == null) continue;
-            chamberIcons[i].sprite = chambers[i] != null ? chambers[i].bulletIcon : null;
-            chamberIcons[i].enabled = chamberIcons[i].sprite != null;
+
+            BulletData data = chambers[i];
+            Sprite sprite = data != null ? data.bulletIcon : null;
+
+            // Back icon (dim)
+            chamberIcons[i].sprite = sprite;
+            chamberIcons[i].enabled = sprite != null;
+
+            // Front icon (fills with ammo)
+            Image fill = chamberFills[i];
+            if (fill == null) continue;
+
+            fill.sprite = sprite;
+            fill.enabled = sprite != null;
+
+            if (data != null)
+            {
+                fill.type = Image.Type.Filled;
+                fill.fillMethod = Image.FillMethod.Vertical;
+                fill.fillOrigin = (int)Image.OriginVertical.Bottom;
+                fill.fillAmount = data.maxAmmo > 0
+                    ? Mathf.Clamp01((float)revolver.GetAmmo(data) / data.maxAmmo)
+                    : 0f;
+            }
         }
         BulletData next = current[0];
         if (next != null && (next != selected || !animate))
@@ -135,5 +162,19 @@ public sealed class HudDrumRotation : MonoBehaviour
         Quaternion upright = artwork.parent != null ? artwork.parent.rotation : Quaternion.identity;
         foreach (Image icon in chamberIcons)
             if (icon != null) icon.rectTransform.rotation = upright;
+    }
+
+    private void ResolveFills()
+    {
+        if (chamberFills == null || chamberFills.Length != chamberIcons.Length)
+            chamberFills = new Image[chamberIcons.Length];
+
+        for (int i = 0; i < chamberIcons.Length; i++)
+        {
+            if (chamberFills[i] != null || chamberIcons[i] == null) continue;
+            if (chamberIcons[i].transform.childCount == 0) continue;
+
+            chamberFills[i] = chamberIcons[i].transform.GetChild(0).GetComponent<Image>();
+        }
     }
 }
