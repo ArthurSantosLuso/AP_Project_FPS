@@ -1,30 +1,21 @@
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class RevolverCylinderUI : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private RevolverShot revolver;
 
-    [Header("UI (index 0 = Slot 1, going clockwise)")]
-    [SerializeField] private Image[] slotImages = new Image[6];
-    [SerializeField] private TMP_Text slot1Number;
-
     [Header("Options")]
     [SerializeField] private bool invertScroll = false;
-    [SerializeField] private Sprite emptySprite;
 
-    private void OnEnable()
-    {
-        revolver.OnCylinderChanged += Refresh;
-        Refresh();
-    }
+    private int lastRotation;
+    private int lastRotationFrame = -1;
 
-    private void OnDisable()
-    {
-        revolver.OnCylinderChanged -= Refresh;
-    }
+    /// <summary>
+    /// Direction (+1 / -1) of the scroll-driven rotation made this frame, or 0 if the
+    /// cylinder was not rotated by scrolling this frame (e.g. a bullet was used up).
+    /// </summary>
+    public int RotationThisFrame => lastRotationFrame == Time.frameCount ? lastRotation : 0;
 
     private void Update()
     {
@@ -36,21 +27,10 @@ public class RevolverCylinderUI : MonoBehaviour
         bool down = scroll < 0f;
         if (invertScroll) down = !down;
 
-        revolver.RotateCylinder(down ? 1 : -1);
-    }
-
-    private void Refresh()
-    {
-        for (int i = 0; i < slotImages.Length; i++)
-        {
-            BulletData data = revolver.GetBulletAt(i);
-            Sprite icon = data != null ? data.bulletIcon : emptySprite;
-
-            slotImages[i].sprite = icon;
-            slotImages[i].enabled = icon != null;
-        }
-
-        if (slot1Number != null)
-            slot1Number.text = revolver.GetAmmoAt(0).ToString();
+        // Record the direction before rotating: RotateCylinder fires OnCylinderChanged
+        // synchronously, and listeners (HudDrumRotation) read RotationThisFrame there.
+        lastRotation = down ? 1 : -1;
+        lastRotationFrame = Time.frameCount;
+        revolver.RotateCylinder(lastRotation);
     }
 }

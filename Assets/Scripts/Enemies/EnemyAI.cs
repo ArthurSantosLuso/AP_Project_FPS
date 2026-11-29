@@ -42,6 +42,7 @@ public class EnemyAI : PausableMonoBehaviour
 
     private void Start()
     {
+        agent.speed = walkSpeed;
         _player = FindFirstObjectByType<FirstPersonMovement>().transform;
         _startPosition = transform.position;
 
@@ -51,6 +52,8 @@ public class EnemyAI : PausableMonoBehaviour
 
     private void Update()
     {
+        UpdateAnimator();
+
         if (GameState.IsPaused || _isDodging || !agent.enabled || !agent.isOnNavMesh) return;
 
         switch (_state)
@@ -123,11 +126,13 @@ public class EnemyAI : PausableMonoBehaviour
 
         if (distanceToPlayer > _preferredDistance + tolerance)
         {
+            agent.speed = runSpeed;
             Debug.Log("Tentei fazer algo com o agent");
             agent.SetDestination(_player.position);
         }
         else if (distanceToPlayer < _preferredDistance - tolerance)
         {
+            agent.speed = walkSpeed;
             Vector3 away = transform.position - _player.position;
             away.y = 0f;
             Vector3 target = _player.position + away.normalized * _preferredDistance;
@@ -217,5 +222,25 @@ public class EnemyAI : PausableMonoBehaviour
         Gizmos.color = Color.cyan;
         Gizmos.DrawRay(eyePosition, Quaternion.Euler(0f, -fieldOfView / 2f, 0f) * transform.forward * detectionRange);
         Gizmos.DrawRay(eyePosition, Quaternion.Euler(0f, fieldOfView / 2f, 0f) * transform.forward * detectionRange);
+    }
+
+    [SerializeField] private Animator animator;
+    [SerializeField] private float walkSpeed = 2f;
+    [SerializeField] private float runSpeed = 4f;
+    [SerializeField] private float animationDamp = 0.1f;
+
+    private static readonly int SpeedHash = Animator.StringToHash("Speed");
+
+    private void UpdateAnimator()
+    {
+        float speed = agent.enabled && agent.isOnNavMesh ? agent.velocity.magnitude : 0f;
+
+        float value;
+        if (speed <= walkSpeed)
+            value = Mathf.InverseLerp(0f, walkSpeed, speed) * 0.5f;
+        else
+            value = 0.5f + Mathf.InverseLerp(walkSpeed, runSpeed, speed) * 0.5f;
+
+        animator.SetFloat(SpeedHash, value, animationDamp, Time.deltaTime);
     }
 }
