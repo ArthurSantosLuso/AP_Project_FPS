@@ -131,21 +131,21 @@ Auxiliates in the creation of all artistic parts of the game, including:
 Responsible* for Game design, Environment, VFX, Textures.
 
 Enviroment:
- - City Modules
- - Lights
- - Shaders for ambience
+ -City Modules
+ -Lights
+ -Shaders for ambience
 
 VFX:
- - Element effect
- - Shot effect
- - Damage effect
+ -Element effect
+ -Shot effect
+ -Damage effect
 
 Auxiliates in the creation of all artistic parts of the game, including:
 
- - Mood and Feel
- - Art Style
- - Character Design
- - Game UI
+ -Mood and Feel
+ -Art Style
+ -Character Design
+ -Game UI
 
 #### Rafael Martins - Artist
 
@@ -318,7 +318,6 @@ The following conventions must be followed when writing or modifying C# code. Co
   - -Z axis, front.
 
 - **Limits**
-  - 
 
 - **Import Settings**
   - Pivot has to be in contact of the ground and on origin of the world.
@@ -328,8 +327,6 @@ The following conventions must be followed when writing or modifying C# code. Co
     - <badge color="success">Correct</badge> `Chair Position:x0,y0,z0; Rotation:x0,y0,z0; Scale:x1,y1,z1`
     - <badge color="danger">Incorrect</badge> `Chair Position:x10,y-05,z0; Rotation:x0,y90,z0; Scale:x4,y3,z5`
   - There is **no negative** rotations for objects in the environment.
-  
-
 
 ### 5.4 Code and Design Standards
 <!-- Describe the coding standards, design patterns, architectural rules, and reusable approaches the team should follow. -->
