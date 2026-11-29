@@ -5,7 +5,7 @@ public class UniversalAttraction : MonoBehaviour
 {
     [SerializeField] private Transform attractorPoint;
     [Range(0f, 1f)] public float pullStrength = 0f;
-    [Min(0.001f)] public float radius = 10f;
+    [Min(0.001f)] public float radius = 2000f;
     [Min(0.01f)] public float falloff = 0.001f;
 
     [SerializeField] private Renderer[] targetRenderers;
