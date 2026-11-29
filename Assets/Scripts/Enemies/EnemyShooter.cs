@@ -9,6 +9,7 @@ public class EnemyShooter : PausableMonoBehaviour
     [SerializeField] private float fireRate = 0.5f;
     [SerializeField] private GameObject effect;
     [SerializeField] private AudioClip shotAudio;
+    [SerializeField] private Animator animator;
 
     private float _nextFireTime;
     private float _fireInterval;
@@ -57,6 +58,7 @@ public class EnemyShooter : PausableMonoBehaviour
     {
         if (!_canShot) return;
 
+        animator.SetTrigger("Attack");
         shotPoint.LookAt(target);
         Instantiate(projectilePrefab, shotPoint.position, shotPoint.rotation);
         AudioManager.Instance.PlaySound(shotAudio, Random.Range(0.9f, 1.1f));
