@@ -1,5 +1,3 @@
-using System.Reflection;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,12 +8,11 @@ public sealed class HudGameplayView : MonoBehaviour
     //[SerializeField] private HudBrushFill parryFill;
     // [SerializeField] private TMP_Text parryStatus;
     // [SerializeField] private TMP_Text healthNumber;
-    [SerializeField] private TMP_Text ammoNumber;
     // [SerializeField] private TMP_Text ammoType;
     // [SerializeField] private TMP_Text ammoStatus;
-    [SerializeField] private Image bullet;
+    // [SerializeField] private Image bullet;
     [SerializeField] private Image selectedRing;
-    [SerializeField] private Image ammoElementMark;
+    // [SerializeField] private Image ammoElementMark;
     [SerializeField] private Sprite waterSilhouette;
     [SerializeField] private Sprite fireSilhouette;
     [SerializeField] private Sprite iceSilhouette;
@@ -27,24 +24,24 @@ public sealed class HudGameplayView : MonoBehaviour
     private RevolverShot _revolver;
 
     // cooldowns are private, read via reflection (see link.xml)
-    private const BindingFlags PRIVATE_FIELDS = BindingFlags.Instance | BindingFlags.NonPublic;
+    //sprivate const BindingFlags PRIVATE_FIELDS = BindingFlags.Instance | BindingFlags.NonPublic;
     //private static readonly FieldInfo _DashTimer = typeof(FirstPersonMovement).GetField("_dashCooldownTimer", PRIVATE_FIELDS);
     //private static readonly FieldInfo _DashCooldown = typeof(FirstPersonMovement).GetField("dashCooldown", PRIVATE_FIELDS);
     //private static readonly FieldInfo _ParryTimer = typeof(ParryAbility).GetField("_parryTimer", PRIVATE_FIELDS);
     //private static readonly FieldInfo _ParryCooldown = typeof(ParryAbility).GetField("parryCooldown", PRIVATE_FIELDS);
     //private static readonly FieldInfo _CanParry = typeof(ParryAbility).GetField("_canParry", PRIVATE_FIELDS);
-    private static readonly FieldInfo _NextShotTime = typeof(RevolverShot).GetField("_nextFireTime", PRIVATE_FIELDS);
-    private static readonly FieldInfo _FireRate = typeof(RevolverShot).GetField("fireRate", PRIVATE_FIELDS);
+    //private static readonly FieldInfo _NextShotTime = typeof(RevolverShot).GetField("_nextFireTime", PRIVATE_FIELDS);
+    //private static readonly FieldInfo _FireRate = typeof(RevolverShot).GetField("fireRate", PRIVATE_FIELDS);
     private Material _bulletMaterial;
 
-    private void Awake()
-    {
-        if (bullet != null && bullet.material != null)
-        {
-            _bulletMaterial = new Material(bullet.material);
-            bullet.material = _bulletMaterial;
-        }
-    }
+    //private void Awake()
+    //{
+    //    if (bullet != null && bullet.material != null)
+    //    {
+    //        _bulletMaterial = new Material(bullet.material);
+    //        bullet.material = _bulletMaterial;
+    //    }
+    //}
 
     private void Start()
     {
@@ -90,15 +87,13 @@ public sealed class HudGameplayView : MonoBehaviour
         if (_revolver == null) return;
         BulletData element = _revolver.GetBulletAt(0);
         int ammunition = _revolver.GetAmmoAt(0);
-        ammoNumber.text = ammunition.ToString("00");
-        ammoNumber.color = Color.white;
         bool hasAmmo = element != null && ammunition > 0;
-        float nextShot = _NextShotTime != null ? (float)_NextShotTime.GetValue(_revolver) : 0f;
-        float rate = _FireRate != null ? (float)_FireRate.GetValue(_revolver) : 0f;
-        float shotInterval = rate > 0f ? 1f / rate : 0f;
-        bool shotReady = hasAmmo && Time.time >= nextShot;
-        bullet.fillAmount = !hasAmmo ? 0f : shotReady || shotInterval <= 0f ? 1f :
-            1f - Mathf.Clamp01((nextShot - Time.time) / shotInterval);
+        //float nextShot = _NextShotTime != null ? (float)_NextShotTime.GetValue(_revolver) : 0f;
+        //float rate = _FireRate != null ? (float)_FireRate.GetValue(_revolver) : 0f;
+        //float shotInterval = rate > 0f ? 1f / rate : 0f;
+        //bool shotReady = hasAmmo && Time.time >= nextShot;
+        //bullet.fillAmount = !hasAmmo ? 0f : shotReady || shotInterval <= 0f ? 1f :
+        //    1f - Mathf.Clamp01((nextShot - Time.time) / shotInterval);
         //if (ammoStatus != null)
         //{
         //    ammoStatus.text = !hasAmmo ? "NO AMMO" : shotReady ? "READY" : "CHARGING";
@@ -118,11 +113,11 @@ public sealed class HudGameplayView : MonoBehaviour
         // ammoType.text = label;
         // ammoType.color = Color.Lerp(tint, Color.white, 0.4f);
         selectedRing.color = tint;
-        if (ammoElementMark != null)
-        {
-            ammoElementMark.sprite = silhouette;
-            ammoElementMark.enabled = silhouette != null;
-        }
+        //if (ammoElementMark != null)
+        //{
+        //    ammoElementMark.sprite = silhouette;
+        //    ammoElementMark.enabled = silhouette != null;
+        //}
         if (_bulletMaterial != null)
         {
             _bulletMaterial.SetColor("_BodyColor", tint);

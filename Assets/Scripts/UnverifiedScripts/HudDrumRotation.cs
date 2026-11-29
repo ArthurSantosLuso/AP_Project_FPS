@@ -1,4 +1,4 @@
-using System.Reflection;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,10 +7,9 @@ public sealed class HudDrumRotation : MonoBehaviour
     [SerializeField] private RevolverShot revolver;
     [SerializeField] private RectTransform artwork;
     [SerializeField] private Image[] chamberIcons = new Image[6];
+    [SerializeField] private TMP_Text ammoNumber;
     [SerializeField, Min(0.01f)] private float rotationDuration = 0.16f;
 
-    private static readonly FieldInfo InvertScroll = typeof(RevolverCylinderUI)
-        .GetField("invertScroll", BindingFlags.Instance | BindingFlags.NonPublic);
     private readonly BulletData[] previous = new BulletData[6];
     private readonly BulletData[] chambers = new BulletData[6];
     private readonly BulletData[] current = new BulletData[6];
@@ -107,18 +106,19 @@ public sealed class HudDrumRotation : MonoBehaviour
             }
             else if (current[i] != null) forward = backward = false;
         }
-        int direction = forward ? 1 : -1;
-        if (forward && backward && !Mathf.Approximately(Input.mouseScrollDelta.y, 0f))
-        {
-            bool invert = cylinderUI != null && InvertScroll != null && (bool)InvertScroll.GetValue(cylinderUI);
-            direction = ((Input.mouseScrollDelta.y < 0f) ^ invert) ? 1 : -1;
-        }
-        return direction;
+        // Ambiguous order (e.g. only two bullets): trust the scroll direction reported by the input script.
+        if (forward && backward && cylinderUI != null && cylinderUI.RotationThisFrame != 0)
+            return cylinderUI.RotationThisFrame;
+        return forward ? 1 : -1;
     }
 
     private void Update()
     {
         if (GameState.IsPaused) return;
+
+        // Every frame, so the number also follows ammo spent while firing.
+        if (ammoNumber != null && revolver != null)
+            ammoNumber.text = revolver.GetAmmoAt(0).ToString("00");
 
         if (artwork == null || elapsed >= duration) return;
         elapsed = Mathf.Min(elapsed + Time.unscaledDeltaTime, duration);
