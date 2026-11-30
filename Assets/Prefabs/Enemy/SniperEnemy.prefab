@@ -27172,9 +27172,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
   projectilePrefab: {fileID: 5967845501091714881, guid: 0fa3ecf211be5c841b51a1768a04e970, type: 3}
   shotPoint: {fileID: 3081034822610706058}
-  minFireInterval: 1
-  maxFireInterval: 1
-  fireRate: 0.5
+  minFireInterval: 2
+  maxFireInterval: 2
+  fireRate: 1
   effect: {fileID: 1748013707151425972}
   shotAudio: {fileID: 8300000, guid: f7f72b84062a8ed4a9f60d242cd43b08, type: 3}
   animator: {fileID: 6218342805786625229}
