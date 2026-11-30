@@ -5775,10 +5775,14 @@ MonoBehaviour:
   maxPreferredDistance: 40
   turnSpeed: 8
   eyeHeight: 0.5
-  patrolRadius: 25
+  patrolRadius: 15
   patrolWaitTime: 2
   dodgeDuration: 0.4
   dodgeDistance: 1.5
+  animator: {fileID: 0}
+  walkSpeed: 2
+  runSpeed: 4
+  animationDamp: 0.1
 --- !u!114 &7234986887145042727
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5798,6 +5802,7 @@ MonoBehaviour:
   fireRate: 0.5
   effect: {fileID: 1616446770339891452}
   shotAudio: {fileID: 8300000, guid: f7f72b84062a8ed4a9f60d242cd43b08, type: 3}
+  animator: {fileID: 0}
 --- !u!114 &3106469811415490294
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5821,7 +5826,7 @@ MonoBehaviour:
     multiplier: 1
   - bullet: {fileID: 11400000, guid: 16dc07e15de3d1a47a5a1e0da8f28512, type: 2}
     multiplier: 2
-  dodgeChance: 0.3
+  dodgeChance: 0.05
   knockbackDistance: 1.5
   knockbackDuration: 0.15
 --- !u!114 &4788523231407084808
@@ -5856,7 +5861,7 @@ MonoBehaviour:
   unfreezeGraceTime: 0.1
   entityAnimator: {fileID: 0}
   frozenVFX: {fileID: 421561508518432709, guid: 658a10cc607962d42a34a11aa0da51e4, type: 3}
-  iceMaterial: {fileID: 2100000, guid: ae9db865c745d6049b02c9957035ea0c, type: 2}
+  agent: {fileID: 0}
 --- !u!1 &2311641993419616390
 GameObject:
   m_ObjectHideFlags: 0
