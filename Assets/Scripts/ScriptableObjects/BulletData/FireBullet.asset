@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: FireBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   bulletPrefab: {fileID: 466407327512667719, guid: 6728c42c32fb49e42b2f77cf8db98737, type: 3}
-  speed: 30
+  speed: 200
   damage: 50
   lifetime: 1.5
   radius: 0.05
-  maxAmmo: 4
+  maxAmmo: 5
   bulletIcon: {fileID: -1438013575, guid: 2bf483e9079e71b4fb47db4672d80c90, type: 3}
   hitMask:
     serializedVersion: 2

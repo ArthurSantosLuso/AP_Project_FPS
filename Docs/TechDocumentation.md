@@ -111,8 +111,6 @@ Responsible* for Game design, UI implementation, <u>some</u> Art work:
 - Game State
 - Game Manager
 
-*Responsible does not mean that other member have not done anything to that specific part of the project, just indicates that the member is the one in **charge** of that part.
-
 #### Cátia Nascimento - Artist
 
 Responsible* for Lights, VFX, Props and Textures.
@@ -132,24 +130,25 @@ Auxiliates in the creation of all artistic parts of the game, including:
 Responsible* for Game design, Environment, VFX, Textures.
 
 Enviroment:
- -City Modules
- -Lights
- -Shaders for ambience
+ - City Modules
+ - Lights
+ - Shaders for ambience
 
 VFX:
- -Element effect
- -Shot effect
- -Damage effect
+ - Element effect
+ - Shot effect
+ - Damage effect
 
 Auxiliates in the creation of all artistic parts of the game, including:
 
- -Mood and Feel
- -Art Style
- -Character Design
- -Game UI
+ - Mood and Feel
+ - Art Style
+ - Character Design
+ - Game UI
 
 #### Rafael Martins - Artist
 
+*Responsible does not mean that other member have not done anything to that specific part of the project, just indicates that the member is the one in **charge** of that part.
 ### 1.4 Collaboration and Handoffs
 <!-- Explain how work is passed between team members and how dependencies, reviews, and approvals are handled. -->
 
@@ -321,7 +320,7 @@ The following conventions must be followed when writing or modifying C# code. Co
   - <badge color="danger">Incorrect</badge> `chair.mb` or `chair.blend`
 
 - **Texture resolution**
-  - 4k Hero assets and assets close to the screen, lees than 1m.
+  - 4k Hero assets and assets close to the screen, less than 1m.
   - 2k Environment assets and props bigger than the player.
   - 1k Small props and assets where the player can not get close.
 
