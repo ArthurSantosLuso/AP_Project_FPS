@@ -135,7 +135,7 @@ GameObject:
   - component: {fileID: 8880775286016734635}
   - component: {fileID: 32799479277058655}
   - component: {fileID: 5963854392754462502}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (13)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -465,7 +465,7 @@ GameObject:
   - component: {fileID: 1266483985888546532}
   - component: {fileID: 6177600077886752698}
   - component: {fileID: 6117859323521222770}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -577,7 +577,7 @@ GameObject:
   - component: {fileID: 5987978610999360133}
   - component: {fileID: 5310591380664204259}
   - component: {fileID: 5200879958814192534}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (11)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -748,7 +748,7 @@ GameObject:
   - component: {fileID: 3909585140146559560}
   - component: {fileID: 5309156829565921127}
   - component: {fileID: 6408780180252874834}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1514,7 +1514,7 @@ GameObject:
   - component: {fileID: 4632677075112529375}
   - component: {fileID: 4027060279367864762}
   - component: {fileID: 8361713883929964114}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (12)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2306,7 +2306,7 @@ GameObject:
   - component: {fileID: 7860828234364034171}
   - component: {fileID: 3912604101972689936}
   - component: {fileID: 4268566264202620862}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2418,7 +2418,7 @@ GameObject:
   - component: {fileID: 7033935814432096119}
   - component: {fileID: 3784820695094521834}
   - component: {fileID: 57788488141663739}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2530,7 +2530,7 @@ GameObject:
   - component: {fileID: 6425819505836649940}
   - component: {fileID: 5261609473281699885}
   - component: {fileID: 6923037167363102084}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2642,7 +2642,7 @@ GameObject:
   - component: {fileID: 5087752807183900631}
   - component: {fileID: 805361152611851692}
   - component: {fileID: 1545475926751353012}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (14)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3098,7 +3098,7 @@ GameObject:
   - component: {fileID: 9219864144230471995}
   - component: {fileID: 2019194818306114637}
   - component: {fileID: 6210055166091356602}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3267,7 +3267,7 @@ GameObject:
   - component: {fileID: 812802421819788265}
   - component: {fileID: 2206909888806302605}
   - component: {fileID: 6040044114769866638}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3685,7 +3685,7 @@ GameObject:
   - component: {fileID: 2575783971202161204}
   - component: {fileID: 7093636628066170651}
   - component: {fileID: 3341395545002843534}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4120,7 +4120,7 @@ GameObject:
   - component: {fileID: 8143343347716328342}
   - component: {fileID: 1776466399746963599}
   - component: {fileID: 3354321747166412583}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4425,7 +4425,7 @@ GameObject:
   - component: {fileID: 5211021530628175649}
   - component: {fileID: 2748795610093677629}
   - component: {fileID: 7636301431566900624}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4672,7 +4672,7 @@ GameObject:
   - component: {fileID: 209621618027448896}
   - component: {fileID: 3270302840235973865}
   - component: {fileID: 8887506515089004534}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ground (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13930,6 +13930,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: FireHydrantCollectable (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 7691685432909467537, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 8346464886074439467, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -16916,6 +16920,10 @@ PrefabInstance:
     - target: {fileID: 7691685432909467537, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
       propertyPath: m_Name
       value: FireHydrantCollectable
+      objectReference: {fileID: 0}
+    - target: {fileID: 7691685432909467537, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 7691685432909467537, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
       propertyPath: m_IsActive
@@ -23838,6 +23846,10 @@ PrefabInstance:
     - target: {fileID: 7691685432909467537, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
       propertyPath: m_Name
       value: FireHydrantCollectable (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7691685432909467537, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
+      propertyPath: m_Layer
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8346464886074439467, guid: 6f2fc187d2325b947b680c2b66abe349, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
