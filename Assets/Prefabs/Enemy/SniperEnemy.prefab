@@ -27144,17 +27144,17 @@ MonoBehaviour:
   shooter: {fileID: 1167206754039510620}
   enemyHealth: {fileID: 1411721939806916870}
   attackRange: 50
-  detectionRange: 30
+  detectionRange: 50
   fieldOfView: 120
-  minPreferredDistance: 20
-  maxPreferredDistance: 20
+  minPreferredDistance: 25
+  maxPreferredDistance: 50
   turnSpeed: 8
-  eyeHeight: 0.5
-  patrolRadius: 11
+  eyeHeight: 0.35
+  patrolRadius: 3
   patrolWaitTime: 1
   dodgeDuration: 0.4
   dodgeDistance: 1.5
-  animator: {fileID: 0}
+  animator: {fileID: 6218342805786625229}
   walkSpeed: 2
   runSpeed: 4
   animationDamp: 0.1
@@ -27173,11 +27173,11 @@ MonoBehaviour:
   projectilePrefab: {fileID: 5967845501091714881, guid: 0fa3ecf211be5c841b51a1768a04e970, type: 3}
   shotPoint: {fileID: 3081034822610706058}
   minFireInterval: 1
-  maxFireInterval: 2
-  fireRate: 1
+  maxFireInterval: 1
+  fireRate: 0.5
   effect: {fileID: 1748013707151425972}
   shotAudio: {fileID: 8300000, guid: f7f72b84062a8ed4a9f60d242cd43b08, type: 3}
-  animator: {fileID: 0}
+  animator: {fileID: 6218342805786625229}
 --- !u!114 &1411721939806916870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27202,7 +27202,7 @@ MonoBehaviour:
   - bullet: {fileID: 11400000, guid: 1b72f7c99735c56438935e1c03c89f9a, type: 2}
     multiplier: 1
   dodgeChance: 0.05
-  knockbackDistance: 0.5
+  knockbackDistance: 0.1
   knockbackDuration: 0.15
 --- !u!114 &7054648845745236745
 MonoBehaviour:
@@ -27234,7 +27234,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Freezable
   unfreezeGraceTime: 0.1
-  entityAnimator: {fileID: 0}
+  entityAnimator: {fileID: 6218342805786625229}
   frozenVFX: {fileID: 5132673496616156292, guid: 893ce42d03b5a844fbea203a9e510f78, type: 3}
   agent: {fileID: 1332440993715085664}
 --- !u!1 &7917092214028601943
