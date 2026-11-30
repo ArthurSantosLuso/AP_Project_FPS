@@ -27059,7 +27059,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7003e9898a3dbef46872439bc2ce5c09, type: 2}
+  - {fileID: 2100000, guid: c73fdab940d2626469746fcb4000c157, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -27154,6 +27154,10 @@ MonoBehaviour:
   patrolWaitTime: 1
   dodgeDuration: 0.4
   dodgeDistance: 1.5
+  animator: {fileID: 0}
+  walkSpeed: 2
+  runSpeed: 4
+  animationDamp: 0.1
 --- !u!114 &1167206754039510620
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27169,10 +27173,11 @@ MonoBehaviour:
   projectilePrefab: {fileID: 5967845501091714881, guid: 0fa3ecf211be5c841b51a1768a04e970, type: 3}
   shotPoint: {fileID: 3081034822610706058}
   minFireInterval: 1
-  maxFireInterval: 5
-  fireRate: 1.5
+  maxFireInterval: 2
+  fireRate: 1
   effect: {fileID: 1748013707151425972}
   shotAudio: {fileID: 8300000, guid: f7f72b84062a8ed4a9f60d242cd43b08, type: 3}
+  animator: {fileID: 0}
 --- !u!114 &1411721939806916870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27188,7 +27193,7 @@ MonoBehaviour:
   maxValue: 100
   uiHealthBar: {fileID: 4604544628168778048}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
-  targetFlashDuration: 0.06
+  targetFlashDuration: 0.03
   resistances:
   - bullet: {fileID: 11400000, guid: 1dd67aacaaf995346ac6e2158f9c7107, type: 2}
     multiplier: 1
@@ -27196,8 +27201,8 @@ MonoBehaviour:
     multiplier: 1
   - bullet: {fileID: 11400000, guid: 1b72f7c99735c56438935e1c03c89f9a, type: 2}
     multiplier: 1
-  dodgeChance: 0.3
-  knockbackDistance: 1.5
+  dodgeChance: 0.05
+  knockbackDistance: 0.5
   knockbackDuration: 0.15
 --- !u!114 &7054648845745236745
 MonoBehaviour:
@@ -27231,7 +27236,7 @@ MonoBehaviour:
   unfreezeGraceTime: 0.1
   entityAnimator: {fileID: 0}
   frozenVFX: {fileID: 5132673496616156292, guid: 893ce42d03b5a844fbea203a9e510f78, type: 3}
-  iceMaterial: {fileID: 2100000, guid: ae9db865c745d6049b02c9957035ea0c, type: 2}
+  agent: {fileID: 1332440993715085664}
 --- !u!1 &7917092214028601943
 GameObject:
   m_ObjectHideFlags: 0
