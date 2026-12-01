@@ -675,8 +675,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c98ab65536774884c9bef2bf36498179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BomberAI
-  fieldOfView: 100
-  detectionRange: 16.2
+  fieldOfView: 120
+  detectionRange: 50
   eyeHeight: 0.07
   scanTurnSpeed: 40
   obstacleDistance: 5.36
@@ -704,7 +704,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff348946d34f57d42a042da663bdba80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  maxValue: 50
+  maxValue: 10
   uiHealthBar: {fileID: 2729336839236660616}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
   targetFlashDuration: 0.06
