@@ -333,6 +333,10 @@ Levels are built gameplay-first:
 
 ### 4.9 Collecting and Processing Feedback
 <!-- Describe how feedback is collected, documented, reviewed, prioritised, and turned into follow-up work. -->
+1. **Collect**: the feedback is collected by playtest forms with questions we want the playtesters to respond and we get feedback by some playtesters(professors) by writing what they talk while playing our game.
+2. **Document**: the feedback is documented on our discord channel and on the university school channel and we have the answears of the forms on the forms too.
+3. **Review**:  while documenting the feedback we review the feedback that we think is valid and important for us and put it on Jira
+4. **Follow-up**: after putting on Jira and putting the priority we take action into the project and implement that feedback that was given
 
 ### 4.10 Reporting and Reproducing Bugs
 <!-- Specify the bug-reporting process and the information required to reproduce and investigate an issue. -->
