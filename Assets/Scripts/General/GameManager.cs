@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
     #endregion
+
     private void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;

@@ -5367,7 +5367,7 @@ MonoBehaviour:
   maxFireInterval: 3
   fireRate: 0.5
   effect: {fileID: 1616446770339891452}
-  shotAudio: {fileID: 8300000, guid: f7f72b84062a8ed4a9f60d242cd43b08, type: 3}
+  shotAudio: {fileID: 8300000, guid: 9e27931b8feaca84abf44cb8bb279453, type: 3}
   animator: {fileID: 4308445550579940013}
 --- !u!114 &3106469811415490294
 MonoBehaviour:
@@ -5392,7 +5392,7 @@ MonoBehaviour:
     multiplier: 1
   - bullet: {fileID: 11400000, guid: 16dc07e15de3d1a47a5a1e0da8f28512, type: 2}
     multiplier: 2
-  dodgeChance: 1
+  dodgeChance: 0.3
   dodgeCooldown: 1.5
   knockbackDistance: 1.5
   knockbackDuration: 0.15

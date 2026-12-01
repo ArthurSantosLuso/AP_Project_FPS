@@ -11,6 +11,9 @@ public class Cheats : PausableMonoBehaviour
     [SerializeField] private BulletData fireBullet;
     [SerializeField] private BulletData waterBullet;
     [SerializeField] private BulletData iceBullet;
+    [Header("Level Cheat")]
+    [SerializeField] private KeyCode forceOpenKey;
+    [SerializeField] private GameObject ForceOpen;
 
     private PlayerHealth _health;
     private RevolverShot _revolver;
@@ -38,6 +41,11 @@ public class Cheats : PausableMonoBehaviour
         if (Input.GetKeyDown(damageSelfKey) && _health != null)
         {
             _health.DamageNoStagger(damageSelfAmount);
+        }
+
+        if (Input.GetKeyDown(forceOpenKey))
+        {
+            ForceOpen.SetActive(false);
         }
     }
 }

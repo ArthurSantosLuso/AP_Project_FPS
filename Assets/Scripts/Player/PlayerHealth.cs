@@ -85,7 +85,7 @@ public class PlayerHealth : ValueBase, IDamageable, IHealable
         // Death logic
         //LevelManager.Instance.DisplayDeathScreen();
         //GameManager.Instance.StopPlayerActions();
-        SceneManager.LoadScene(1);
+        LevelManager.Instance.RestartLevel();
     }
 
     public void AddHP(float value)

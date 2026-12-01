@@ -64,7 +64,9 @@ public class EnemyShooter : PausableMonoBehaviour
         _target = target;
         _fireInterval = Random.Range(minFireInterval, maxFireInterval);
         effect.SetActive(false);
-        animator.SetTrigger("Attack");
+        if (animator != null)
+            animator.SetTrigger("Attack");
+        else Fire();
     }
 
     public void Fire()
