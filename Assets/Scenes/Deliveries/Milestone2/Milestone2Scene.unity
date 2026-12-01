@@ -524,6 +524,10 @@ PrefabInstance:
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1126984348}
+    - target: {fileID: 2255837285331638698, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -80.00006
+      objectReference: {fileID: 0}
     - target: {fileID: 2272615427460871889, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
       propertyPath: m_Name
       value: PlayerCanvas
@@ -610,6 +614,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4114915666740600398, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6790810375978261721, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6790810375978261721, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
+      propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8642751362974431527, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
@@ -962,6 +974,14 @@ PrefabInstance:
       propertyPath: speedLines
       value: 
       objectReference: {fileID: 1299185215}
+    - target: {fileID: 5852133748011755471, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      propertyPath: ForceOpen
+      value: 
+      objectReference: {fileID: 1461138441}
+    - target: {fileID: 5852133748011755471, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      propertyPath: forceOpenKey
+      value: 286
+      objectReference: {fileID: 0}
     - target: {fileID: 8310918309783210065, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1536,6 +1556,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1461138441 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4618081803460280776, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
+  m_PrefabInstance: {fileID: 542152454}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1819377994
 GameObject:
   m_ObjectHideFlags: 0
