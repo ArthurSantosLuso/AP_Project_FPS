@@ -150,8 +150,22 @@ Auxiliates in the creation of all artistic parts of the game, including:
 
 #### Rafael Martins - Artist
 
-*Responsible does not mean that other member have not done anything to that specific part of the project, just indicates that the member is the one in **charge** of that part.
+Responsible* for Game Concept Art, Environment, Character Creation, Textures.
 
+
+Enviroment:
+- City Modules
+- Props
+
+Characters (player, enemies, etc...):
+- Concept
+- Modeling
+- Rigging
+- Animation
+- UVs
+- Texture
+
+Game UI 
 ### 1.4 Collaboration and Handoffs
 <!-- Explain how work is passed between team members and how dependencies, reviews, and approvals are handled. -->
 The work between team members is passed by simply pushing and pulling the changes from the repository.
