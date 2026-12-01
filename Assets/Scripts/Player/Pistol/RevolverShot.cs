@@ -86,6 +86,9 @@ public class RevolverShot : Ability, IAmmoReceiver
         // Setup the bullet
         go.GetComponent<Bullet>().SetupBullet(bulletData, shotPoint.position, GetShotRotation(), gameObject);
 
+        if (_ammo[bulletData] <= 0)
+            SelectNextBulletWithAmmo();
+
         OnCylinderChanged?.Invoke();
     }
 
@@ -133,6 +136,7 @@ public class RevolverShot : Ability, IAmmoReceiver
         if (added <= 0) return;
 
         _ammo[type] += added;
+
         OnCylinderChanged?.Invoke();
     }
 
@@ -155,5 +159,21 @@ public class RevolverShot : Ability, IAmmoReceiver
         OnCylinderChanged?.Invoke();
     }
 
+    private void SelectNextBulletWithAmmo()
+    {
+        int steps = -1;
+        for (int i = 1; i < _slots.Count; i++)
+        {
+            if (GetAmmo(_slots[i]) > 0)
+            {
+                steps = i;
+                break;
+            }
+        }
 
+        if (steps < 0) return;
+
+        for (int i = 0; i < steps; i++)
+            RotateCylinder(1);
+    }
 }
