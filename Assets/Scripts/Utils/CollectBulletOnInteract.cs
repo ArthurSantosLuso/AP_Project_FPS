@@ -7,6 +7,10 @@ public class CollectBulletOnInteract : Interactable
     [SerializeField] private int amountToAdd;
     [SerializeField] private AudioClip collectAudio;
     [SerializeField] private bool breakWhenCollect = true;
+    [SerializeField] private UniversalAttraction attraction;
+    [SerializeField] private float absorbDuration = 0.5f;
+
+    private bool _collected;
 
     public override void TryInteract(Character entity = null)
     {
@@ -16,6 +20,8 @@ public class CollectBulletOnInteract : Interactable
 
     protected override void Interact(Character entity = null)
     {
+        if (_collected) return;
+
         IAmmoReceiver receiver = entity.GetComponentInChildren<IAmmoReceiver>();
         if (receiver == null)
         {
@@ -23,14 +29,27 @@ public class CollectBulletOnInteract : Interactable
             return;
         }
 
+        _collected = true;
         receiver.AddAmmo(bulletToCollect, amountToAdd);
 
         if (collectAudio != null)
             AudioManager.Instance.PlaySound(collectAudio);
 
-        if (breakWhenCollect)
+        if (!breakWhenCollect) return;
+
+        HidePrompt();
+
+        // Stop it from being targeted again while it animates
+        foreach (var col in GetComponentsInChildren<Collider>())
+            col.enabled = false;
+
+        if (attraction != null)
         {
-            HidePrompt();
+            attraction.SetAttractionPoint(receiver.AbsorbPoint);
+            Destroy(gameObject, absorbDuration);
+        }
+        else
+        {
             Destroy(gameObject);
         }
     }

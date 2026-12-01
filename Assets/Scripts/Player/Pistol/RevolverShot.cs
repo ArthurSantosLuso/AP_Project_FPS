@@ -21,6 +21,11 @@ public class RevolverShot : Ability, IAmmoReceiver
     [Tooltip("Number of slots (different bullet types) in the cylinder")]
     [SerializeField] private int cylinderSize = 6;
 
+    [Header("Absorb Effect")]
+    [Tooltip("Where collected bullets fly towards. Defaults to this transform.")]
+    [SerializeField] private Transform absorbPoint;
+
+    public Transform AbsorbPoint => absorbPoint != null ? absorbPoint : transform;
 
     private float                       _nextFireTime;
     private List<BulletData>            _slots = new List<BulletData>();
