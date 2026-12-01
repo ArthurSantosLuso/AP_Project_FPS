@@ -272,24 +272,37 @@ Download the zip of the project from the Github project repository of the latest
 <!-- A workflow describes the process for completing and integrating a task, not merely how to use a particular tool.-->
 
 ### 4.1 Asset Production and Integration Pipeline
-<!-- Explain how assets are created, reviewed, prepared, imported, configured, and integrated into the game. -->
-Every asset follows the same path: request → placeholder → final → review .
-1. **Jira** — Theres a task 
-2. **Placeholder ** — a simple version goes into the game first so code and design are not finished.
-3. **Production** — modelled / textured / animated (Blender, Maya , Substance, etc.).
-4. **Export** — exported with the agreed settings.
+Every asset follows the same path: request, placeholder, production, export, integration, review and done .
+1. **Request**: a Jira task describes the asset and identifies the team member responsible for it.
+2. **Placeholder**: a simple version goes into the game first so code and design are not finished.
+3. **Production**: modeling / texturing / animating (Blender, Maya , Substance, etc.).
+4. **Export**: exported with the agreed settings.
+5. **Integration**: imported into Unity, prefab created, materials and colliders set up, placeholder replaced.
+6. **Review**: the assigned reviewer checks the asset in-game against the Jira task and approves it or requests changes
+7. **Done**: the asset works in the build, the placeholder is removed.
 
 
-
-1. **Request** — the asset is logged as a task
 ### 4.2 Creating and Integrating a New Enemy
-<!-- Document the steps and handoffs between design, art, audio, programming, and QA, from the initial specification to validation in-game. -->
+An enemy starts as a design brief and a greybox prefab
+1. **Brief**: rule, abilities and objective (game design), defined with some references and concept art
+2. **Greybox prefab**: capsule with collider, NavMeshAgent, health component and the shared enemy base script.
+3. **Art pass**: model, rig and animations made and imported , Animator hooked to the AI states.
+4. **Feedback**: hit reactions, VFX, audio events , death and spawn effects.
 
 ### 4.3 Creating a New Arena or Level
-<!-- Explain the complete process for creating, configuring, testing, reviewing, and integrating a new level or arena. -->
+Levels are built gameplay-first:
+
+1. **Concept**: short brief , top sketch
+2. **Blockout**: simple meshes; enemy spawn and puzzles .
+3. **Art pass**: modular kit pieces and props replace the greybox; collision kept the same.
+4. **Lighting and audio**: lights, baked lighting, ambience and music.
 
 ### 4.4 Preparing and Importing Models, Textures, and Animations
-<!-- Describe the workflow and required handoffs, formats, settings, and validation checks for these assets. -->
+
+1. **Models**: before exporting the model as an FBX, the artist checks its scale, orientation, pivot and UVs.
+2. **Textures**: import PNGs, mark normal maps as Normal Map and assign the textures to the material.
+3. **Animations**: each animation is exported as a separate FBX using the same skeleton as the character. In Unity, each clip is previewed on the character. Loop Time is enabled for idle, walk and run cycles.
+4. **Handoff and validation**: the artist links the imported assets in the Jira task. The team member integrating them checks for missing textures, incorrect scale and animation issues before approving it.
 
 ### 4.5 Adding Audio and Connecting Game Events
 <!-- Explain how audio is prepared, imported, configured, connected to gameplay events, and checked in-game. -->
