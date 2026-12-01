@@ -5684,7 +5684,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 30f74370804c48446ad1b15632da2ab6, type: 2}
+  - {fileID: 2100000, guid: eadc39f0710dc454987b1880da05087f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -22555,6 +22555,7 @@ MonoBehaviour:
     m_Bits: 64
   maxAimDistance: 100
   cylinderSize: 6
+  absorbPoint: {fileID: 0}
 --- !u!114 &7115545427946077707
 MonoBehaviour:
   m_ObjectHideFlags: 0
