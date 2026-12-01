@@ -3,18 +3,17 @@ using System.Collections.Generic;
 
 public class OpenClose : MonoBehaviour
 {
-    [SerializeField] private KeyCode key;
-    [SerializeField] private List<GameObject> objToOpenClose;
+    [SerializeField] private List<GameObject> objToOpen;
+    [SerializeField] private List<GameObject> objToClose;
 
-    private void Update()
+    public void OpenCloseObjs()
     {
-        if (GameState.IsPaused) return; 
-        if (Input.GetKeyDown(key))
+        foreach (GameObject obj in objToOpen)
+            obj.SetActive(!obj.activeSelf);
+
+        foreach (GameObject obj in objToClose)
         {
-            foreach (GameObject obj in objToOpenClose)
-            {
-                obj.SetActive(!obj.activeSelf);
-            }
-        }    
+            obj.SetActive(!obj.activeSelf);
+        }
     }
 }
