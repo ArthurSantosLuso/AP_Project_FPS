@@ -143,9 +143,9 @@ MonoBehaviour:
   swayFrequency: 6
   swayWidth: 0.03
   swayRoll: 1
-  breathFrequency: 1.5
+  breathFrequency: 1.5708
   breathHeight: 0.006
-  breathPitch: 0.3
+  breathPitch: 0
   blendSpeed: 6
 --- !u!1 &587619992326834144
 GameObject:
@@ -18105,7 +18105,7 @@ MonoBehaviour:
   shakeDelay: 0.2
   onHitTimeScale: 0.02
   onHitTimeScaleDuration: 0.05
-  bulletPrefab: {fileID: 3704831160637584199, guid: 6f37ed1e99f7ea74b82c2c76c7b4c5e2, type: 3}
+  bulletPrefab: {fileID: 0}
   shotPoint: {fileID: 3542319281330661050}
   shootVFX: {fileID: 3164366224926436796}
   fireRate: 2
@@ -18114,6 +18114,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   maxAimDistance: 100
+  equipOnCollect: 1
   cylinderSize: 6
   absorbPoint: {fileID: 1829259059327059011}
 --- !u!114 &3164366224926436796
