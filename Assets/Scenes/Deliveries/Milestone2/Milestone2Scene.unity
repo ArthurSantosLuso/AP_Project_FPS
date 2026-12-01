@@ -448,29 +448,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 38183200579297831, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 267834893780766730, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 2757601738479862232, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4039331268036881016, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4675277205918365107, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 5017336632650065207, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5320321360153960360, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -512,33 +492,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7142236655233982791, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 8291690712491264769, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
     - target: {fileID: 8346083580418059312, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
       propertyPath: m_Name
       value: City
       objectReference: {fileID: 0}
-    - target: {fileID: 8645146590414553301, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 9202943027327413119, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      propertyPath: m_Layer
-      value: 7
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1324090230918469829, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1572552166}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
 --- !u!1001 &571718847
 PrefabInstance:
@@ -548,30 +509,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 824175784884269010, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
-      propertyPath: parry
-      value: 
-      objectReference: {fileID: 707020989}
-    - target: {fileID: 824175784884269010, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
-      propertyPath: health
-      value: 
-      objectReference: {fileID: 707020990}
-    - target: {fileID: 824175784884269010, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
-      propertyPath: movement
-      value: 
-      objectReference: {fileID: 707020987}
-    - target: {fileID: 824175784884269010, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
-      propertyPath: revolver
-      value: 
-      objectReference: {fileID: 707020988}
     - target: {fileID: 1443176173228280698, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 707020986}
-    - target: {fileID: 2255837285331638698, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -80.00003
-      objectReference: {fileID: 0}
     - target: {fileID: 2272615427460871889, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
       propertyPath: m_Name
       value: PlayerCanvas
@@ -857,6 +798,10 @@ PrefabInstance:
     - target: {fileID: 275212640637401777, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 4.641361
+      objectReference: {fileID: 0}
+    - target: {fileID: 277409132054013447, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      propertyPath: far clip plane
+      value: 250
       objectReference: {fileID: 0}
     - target: {fileID: 624891671774973742, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1468,17 +1413,6 @@ Camera:
   m_CorrespondingSourceObject: {fileID: 277409132054013447, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
   m_PrefabInstance: {fileID: 707020985}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &707020987 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2871613101378338267, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
-  m_PrefabInstance: {fileID: 707020985}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 175aa8b1ff3ef344399adfa95e78d5e7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::FirstPersonMovement
 --- !u!114 &707020988 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2357976757906568526, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
@@ -1490,28 +1424,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dc48bfeab19ef641ab0e919955eb935, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RevolverShot
---- !u!114 &707020989 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5356693719774360497, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
-  m_PrefabInstance: {fileID: 707020985}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9c308ce828b4cc46a5042232794f646, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ParryAbility
---- !u!114 &707020990 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2873379133418613361, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
-  m_PrefabInstance: {fileID: 707020985}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 872d67c25d961264b86c861caaad91ae, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
 --- !u!1 &906333274
 GameObject:
   m_ObjectHideFlags: 0
@@ -2264,31 +2176,6 @@ CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 5004414795522688695, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
   m_PrefabInstance: {fileID: 571718847}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1572552164 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1324090230918469829, guid: 7e53ef10b04738141bb6de48a762fc1a, type: 3}
-  m_PrefabInstance: {fileID: 542152454}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1572552166
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1572552164}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e3fdca004f2d45fe8abbed571a8abd5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.AI.Navigation::Unity.AI.Navigation.NavMeshModifier
-  m_SerializedVersion: 0
-  m_OverrideArea: 1
-  m_Area: 1
-  m_OverrideGenerateLinks: 0
-  m_GenerateLinks: 0
-  m_IgnoreFromBuild: 0
-  m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
 --- !u!1001 &1849314988
 PrefabInstance:
   m_ObjectHideFlags: 0
