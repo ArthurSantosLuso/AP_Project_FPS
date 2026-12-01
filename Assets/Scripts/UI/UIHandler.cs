@@ -6,6 +6,7 @@ public class UIHandler : MonoBehaviour
     [Header("Interaction Hint Panel")]
     [SerializeField] private GameObject interactionHintPanel;
     [SerializeField] private TextMeshProUGUI interactionName;
+    [SerializeField] private GameObject pauseMenu;
 
     #region Singleton
     private static UIHandler _instance;
@@ -35,6 +36,17 @@ public class UIHandler : MonoBehaviour
     }
     #endregion
 
+
+    private void OnEnable()
+    {
+        GameState.OnPauseChanged += ShowPauseMenu;
+    }
+
+    private void OnDisable()
+    {
+        GameState.OnPauseChanged -= ShowPauseMenu;
+    }
+
     public void ShowInteractionHint(string interactionName)
     {
         this.interactionName.text = interactionName;
@@ -45,5 +57,12 @@ public class UIHandler : MonoBehaviour
     {
         interactionHintPanel.SetActive(false);
         interactionName.text = "";
+    }
+
+    private void ShowPauseMenu(bool isPaused)
+    {
+        if (pauseMenu.activeSelf == isPaused) return;
+
+        pauseMenu.SetActive(isPaused);
     }
 }

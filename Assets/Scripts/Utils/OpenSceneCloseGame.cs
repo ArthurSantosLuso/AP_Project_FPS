@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class OpenCloseScene : MonoBehaviour
+public class OpenSceneCloseGame : MonoBehaviour
 {
     [SerializeField, SceneDropdown] private string sceneToOpen;
     public void OpenScene()
