@@ -17,6 +17,9 @@ public class RevolverShot : Ability, IAmmoReceiver
     [SerializeField] private LayerMask aimMask = -0;
     [SerializeField] private float maxAimDistance = 100f;
 
+    [Header("Collecting")]
+    [SerializeField] private bool equipOnCollect = true;
+
     [Header("Revolver Configuration")]
     [Tooltip("Number of slots (different bullet types) in the cylinder")]
     [SerializeField] private int cylinderSize = 6;
@@ -138,6 +141,9 @@ public class RevolverShot : Ability, IAmmoReceiver
         _ammo[type] += added;
 
         OnCylinderChanged?.Invoke();
+
+        if (equipOnCollect)
+            EquipBullet(type);
     }
 
     public void RotateCylinder(int direction)
@@ -175,5 +181,23 @@ public class RevolverShot : Ability, IAmmoReceiver
 
         for (int i = 0; i < steps; i++)
             RotateCylinder(1);
+    }
+
+    public void EquipBullet(BulletData type)
+    {
+        int index = _slots.IndexOf(type);
+        if (index <= 0) return; // Not in the cylinder, or already equipped;
+
+        int count = _slots.Count;
+        if (index <= count / 2)
+        {
+            for (int i = 0; i < index; i++)
+                RotateCylinder(1);
+        }
+        else
+        {
+            for (int i = 0; i < count - index; i++)
+                RotateCylinder(-1);
+        }
     }
 }
