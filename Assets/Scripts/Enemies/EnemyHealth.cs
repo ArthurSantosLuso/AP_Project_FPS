@@ -12,6 +12,7 @@ public class EnemyHealth : ValueBase, IDamageable, IDamageNotifier, IBulletResis
     [SerializeField] private float targetFlashDuration = 0.06f;
     [SerializeField] private BulletResistance[] resistances;
     [SerializeField] private float dodgeChance = 0.3f;
+    [SerializeField] private float dodgeCooldown = 1.5f;
 
     [Header("Knock back propreties")]
     [SerializeField] private float knockbackDistance = 1.5f;
@@ -20,6 +21,7 @@ public class EnemyHealth : ValueBase, IDamageable, IDamageNotifier, IBulletResis
     private Coroutine _knockbackCoroutine;
     private NavMeshAgent _agent;
     private Freezable _freezable;
+    private float _nextDodgeTime;
 
 
 
@@ -106,8 +108,10 @@ public class EnemyHealth : ValueBase, IDamageable, IDamageNotifier, IBulletResis
 
     private bool TryDodge()
     {
+        if (Time.time < _nextDodgeTime) return false;
         if (UnityEngine.Random.value >= dodgeChance) return false;
 
+        _nextDodgeTime = Time.time + dodgeCooldown;
         Dodged?.Invoke();
         return true;
     }

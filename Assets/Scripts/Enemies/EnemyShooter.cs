@@ -13,6 +13,7 @@ public class EnemyShooter : PausableMonoBehaviour
 
     private float _nextFireTime;
     private float _fireInterval;
+    private Transform _target;
 
 
     private float _timer;
@@ -58,15 +59,19 @@ public class EnemyShooter : PausableMonoBehaviour
     {
         if (!_canShot) return;
 
-        animator.SetTrigger("Attack");
-        shotPoint.LookAt(target);
-        Instantiate(projectilePrefab, shotPoint.position, shotPoint.rotation);
-        AudioManager.Instance.PlaySound(shotAudio, Random.Range(0.9f, 1.1f));
-
         _canShot = false;
         _timer = 0f;
+        _target = target;
         _fireInterval = Random.Range(minFireInterval, maxFireInterval);
         effect.SetActive(false);
+        animator.SetTrigger("Attack");
+    }
+
+    public void Fire()
+    {
+        shotPoint.LookAt(_target);
+        Instantiate(projectilePrefab, shotPoint.position, shotPoint.rotation);
+        AudioManager.Instance.PlaySound(shotAudio, Random.Range(0.9f, 1.1f));
     }
 }
 
