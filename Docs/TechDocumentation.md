@@ -257,11 +257,19 @@ Download the zip of the project from the Github project repository of the latest
 
 ## 4. Production Pipelines and Workflows
 
-> A workflow describes the process for completing and integrating a task, not merely how to use a particular tool.
+<!-- A workflow describes the process for completing and integrating a task, not merely how to use a particular tool.-->
 
 ### 4.1 Asset Production and Integration Pipeline
 <!-- Explain how assets are created, reviewed, prepared, imported, configured, and integrated into the game. -->
+Every asset follows the same path: request → placeholder → final → review .
+1. **Jira** — Theres a task 
+2. **Placeholder ** — a simple version goes into the game first so code and design are not finished.
+3. **Production** — modelled / textured / animated (Blender, Maya , Substance, etc.).
+4. **Export** — exported with the agreed settings.
 
+
+
+1. **Request** — the asset is logged as a task
 ### 4.2 Creating and Integrating a New Enemy
 <!-- Document the steps and handoffs between design, art, audio, programming, and QA, from the initial specification to validation in-game. -->
 
