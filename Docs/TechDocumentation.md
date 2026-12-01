@@ -340,6 +340,9 @@ Levels are built gameplay-first:
 
 ### 4.10 Reporting and Reproducing Bugs
 <!-- Specify the bug-reporting process and the information required to reproduce and investigate an issue. -->
+1. **Playtests**: we receive bug reports on playtests sections and even from people from the projects when they test other people work.
+2. **Document**: after receiving on the playtests or from colleagues we have a channel on our discord for bug-reporting where we write every bug report we receive from the playtest and our team writes one if they find an bug too.
+3. **Resolve**:  to resolve we put the bugs on Jira as a bug category and the person resposible for that bug investigates that bug on the project.
 
 ### 4.11 Submitting Changes and Integrating Team Work
 <!-- Explain the process for submitting changes, requesting reviews, resolving conflicts, and integrating work into the shared project. -->
