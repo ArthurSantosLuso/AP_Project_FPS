@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: UpperBodyMask
+  m_Mask: 00000000010000000100000000000000000000000100000001000000010000000100000000000000000000000100000001000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 1
+  - m_Path: Arms
+    m_Weight: 1
+  - m_Path: Body
+    m_Weight: 1
+  - m_Path: Cone
+    m_Weight: 1
+  - m_Path: Head
+    m_Weight: 1
+  - m_Path: root
+    m_Weight: 0
+  - m_Path: root/DEF_hips
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_spine_01
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_neck_01
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_neck_01/DEF_neck_02
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_neck_01/DEF_neck_02/DEF_head
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_neck_01/DEF_neck_02/DEF_head/Energy_Mouth
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.L
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.L/DEF_upperarm.L
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.L/DEF_upperarm.L/DEF_forearm.L
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.L/DEF_upperarm.L/DEF_forearm.L/DEF_hand.L
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.R
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.R/DEF_upperarm.R
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.R/DEF_upperarm.R/DEF_forearm.R
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_spine_01/DEF_spine_02/DEF_chest/DEF_shoulder.R/DEF_upperarm.R/DEF_forearm.R/DEF_hand.R
+    m_Weight: 1
+  - m_Path: root/DEF_hips/DEF_thigh.L
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_thigh.L/DEF_shin.L
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_thigh.L/DEF_shin.L/DEF_foot.L
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_thigh.L/DEF_shin.L/DEF_foot.L/DEF_toe.L
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_thigh.R
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_thigh.R/DEF_shin.R
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_thigh.R/DEF_shin.R/DEF_foot.R
+    m_Weight: 0
+  - m_Path: root/DEF_hips/DEF_thigh.R/DEF_shin.R/DEF_foot.R/DEF_toe.R
+    m_Weight: 0

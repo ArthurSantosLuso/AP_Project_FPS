@@ -7,7 +7,8 @@ public class EnemyAI : PausableMonoBehaviour
     private enum EnemyState
     {
         Patrol,
-        Engaged
+        Engaged,
+        Search
     }
 
     [SerializeField] private NavMeshAgent agent;
@@ -18,6 +19,9 @@ public class EnemyAI : PausableMonoBehaviour
     [SerializeField] private float fieldOfView = 90f;
     [SerializeField] private float minPreferredDistance = 5f;
     [SerializeField] private float maxPreferredDistance = 9f;
+    [SerializeField] private float loseSightTime = 2f;
+    [SerializeField] private float senseRange = 3f;
+
 
     [SerializeField] private float turnSpeed = 8f;
     [SerializeField] private float eyeHeight = 0.5f;
@@ -25,8 +29,7 @@ public class EnemyAI : PausableMonoBehaviour
     [SerializeField] private float patrolWaitTime = 2f;
 
     [SerializeField] private float dodgeDuration = 0.4f;
-    [SerializeField] private float dodgeDistance = 1.5f;
-
+    [SerializeField] private float parryChance = 0.5f;
 
     private EnemyState _state = EnemyState.Patrol;
     private Transform _player;
@@ -37,6 +40,8 @@ public class EnemyAI : PausableMonoBehaviour
     private float _preferredDistance;
     private float _repositionTimer;
     private bool _isDodging;
+    private float _loseSightTimer;
+    private Vector3 _lastSeenPosition;
 
     public bool IsDodging => _isDodging;
 
@@ -48,6 +53,7 @@ public class EnemyAI : PausableMonoBehaviour
 
         enemyHealth.Damaged += _ => EnterEngaged();
         enemyHealth.Dodged += StartDodge;
+        enemyHealth.Dodged += EnterEngaged;
     }
 
     private void Update()
@@ -64,12 +70,15 @@ public class EnemyAI : PausableMonoBehaviour
             case EnemyState.Engaged:
                 UpdateEngaged();
                 break;
+            case EnemyState.Search:
+                UpdateSearch();
+                break;
         }
     }
 
     private void UpdatePatrol()
     {
-        if (CanSeePlayer())
+        if (CanSense())
         {
             EnterEngaged();
             return;
@@ -80,14 +89,35 @@ public class EnemyAI : PausableMonoBehaviour
 
     private void UpdateEngaged()
     {
+        if (CanSense())
+        {
+            _lastSeenPosition = _player.position;
+            _loseSightTimer = 0f;
+            UpdateCombat();
+            return;
+        }
+
+        _loseSightTimer += Time.deltaTime;
+        if (_loseSightTimer >= loseSightTime)
+        {
+            EnterSearch();
+            return;
+        }
+        shooter.SetTargetStatus(false);
+        LookAt(_lastSeenPosition);
+        agent.SetDestination(_lastSeenPosition);
+    }
+
+    private void UpdateCombat()
+    {
         _repositionTimer -= Time.deltaTime;
         if (_repositionTimer <= 0f) PickPersonalSpace();
 
         float distanceToPlayer = Vector3.Distance(transform.position, _player.position);
         MaintainDistance(distanceToPlayer);
-        LookAtPlayer();
+        LookAt(_player.position);
 
-        if (distanceToPlayer <= attackRange)
+        if (distanceToPlayer <= attackRange && CanSeePlayer())
         {
             shooter.SetTargetStatus(true);
             shooter.TryShoot(_player);
@@ -105,6 +135,8 @@ public class EnemyAI : PausableMonoBehaviour
         _state = EnemyState.Engaged;
         agent.updateRotation = false;
         _preferredDistance = Random.Range(minPreferredDistance, maxPreferredDistance);
+        _lastSeenPosition = _player.position;
+        _loseSightTimer = 0f;
 
         Vector3 directionFromPlayer = transform.position - _player.position;
         directionFromPlayer.y = 0f;
@@ -112,6 +144,39 @@ public class EnemyAI : PausableMonoBehaviour
 
         PickPersonalSpace();
     }
+    private void EnterSearch()
+    {
+        _state = EnemyState.Search;
+        agent.updateRotation = true;
+        agent.speed = runSpeed;
+        agent.SetDestination(_lastSeenPosition);
+
+        if (NavMesh.SamplePosition(_lastSeenPosition, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+            _lastSeenPosition = hit.position;
+
+        agent.SetDestination(_lastSeenPosition);
+    }
+
+    private void UpdateSearch()
+    {
+
+        if (CanSense())
+        {
+            EnterEngaged();
+            return;
+        }
+
+        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
+            EnterPatrol();
+    }
+
+    private void EnterPatrol()
+    {
+        _state = EnemyState.Patrol;
+        agent.updateRotation = true;
+        agent.speed = walkSpeed;
+    }
+
 
     private void PickPersonalSpace()
     {
@@ -127,7 +192,6 @@ public class EnemyAI : PausableMonoBehaviour
         if (distanceToPlayer > _preferredDistance + tolerance)
         {
             agent.speed = runSpeed;
-            Debug.Log("Tentei fazer algo com o agent");
             agent.SetDestination(_player.position);
         }
         else if (distanceToPlayer < _preferredDistance - tolerance)
@@ -146,9 +210,9 @@ public class EnemyAI : PausableMonoBehaviour
         }
     }
 
-    private void LookAtPlayer()
+    private void LookAt(Vector3 point)
     {
-        Vector3 direction = _player.position - transform.position;
+        Vector3 direction = point - transform.position;
         direction.y = 0f;
         Quaternion targetRotation = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
@@ -189,23 +253,18 @@ public class EnemyAI : PausableMonoBehaviour
     {
         _isDodging = true;
         AgentStopper.SetAgentEnabled(agent, false);
-        // agent.isStopped = true;
+        animator.SetTrigger(Random.value < parryChance ? "Parry" : "Dodge");
 
-        Vector3 startPosition = transform.position;
-        float side = Random.value < 0.5f ? -1f : 1f;
-        Vector3 targetPosition = startPosition + transform.right * side * dodgeDistance;
-
-        float elapsed = 0f;
-        while (elapsed < dodgeDuration)
-        {
-            elapsed += Time.deltaTime;
-            transform.position = Vector3.Lerp(startPosition, targetPosition, elapsed / dodgeDuration);
-            yield return null;
-        }
+        yield return new WaitForSeconds(dodgeDuration);
 
         AgentStopper.SetAgentEnabled(agent, true);
-        // agent.isStopped = false;
         _isDodging = false;
+    }
+
+    private bool CanSense()
+    {
+        float distanceToPlayer = Vector3.Distance(transform.position, _player.position);
+        return distanceToPlayer <= senseRange || CanSeePlayer();
     }
 
     private void OnDrawGizmosSelected()
@@ -216,6 +275,8 @@ public class EnemyAI : PausableMonoBehaviour
         Gizmos.DrawWireSphere(transform.position, attackRange);
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, patrolRadius);
+        Gizmos.color = Color.white;
+        Gizmos.DrawWireSphere(transform.position, senseRange);
 
         //eyesight
         Vector3 eyePosition = transform.position + Vector3.up * eyeHeight;
