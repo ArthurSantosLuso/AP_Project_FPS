@@ -113,7 +113,19 @@ Responsible* for Game design, UI implementation, <u>some</u> Art work:
 
 #### Cátia Nascimento - Artist
 
-Responsible* for Lights, VFX, Props and Textures.
+Responsible* for Environment, VFX and Textures.
+
+Enviroment:
+
+- Props
+- Lights
+- Shaders for ambience
+
+VFX:
+
+- Element effect
+- Shot effec
+- Feedback effects (damage, death, etc...)
 
 Auxiliates in the creation of all artistic parts of the game, including:
 
