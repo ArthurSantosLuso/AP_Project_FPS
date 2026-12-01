@@ -317,6 +317,10 @@ Levels are built gameplay-first:
 
 ### 4.5 Adding Audio and Connecting Game Events
 <!-- Explain how audio is prepared, imported, configured, connected to gameplay events, and checked in-game. -->
+1. **Clips**: one `AudioClip` per action (dash, shot, parry, parry success, collect, enemy shot, hurt, death, dodge), imported and kept in the sound folder.
+2. **Playback**: every script calls `AudioManager.Instance.PlaySound(clip, pitch)`, with a random pitch of 0.9 to 1.1 for repeated sounds.
+3. **Events**: each sound hooks into its gameplay moment (input, ability `Perform`, `OnTriggerEnter`, `Damaged`, `OnDeath`, `Dodged`).
+4. **Check**: each action tested alone and repeated in-game to confirm the sounds don't overlap badly and death plays before the object is destroyed.
 
 ### 4.6 Creating and Configuring Items, Weapons, or Abilities
 <!-- Describe how new gameplay content is specified, configured, implemented if necessary, tested, and integrated. -->
