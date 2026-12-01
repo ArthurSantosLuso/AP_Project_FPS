@@ -136,6 +136,17 @@ Auxiliates in the creation of all artistic parts of the game, including:
 - Game UI
 
 #### Frederico Carvalho - Programmer
+Responsible* for Game design, Sound design, Cutscenes <u>some</u> Art work:
+
+- Models
+- Sound Effects
+- Animator
+- Cutscenes
+
+...and Game systems:
+
+- Everything about Enemies
+- Player Movement
 
 #### Rafael Canhoto - Artist
 
