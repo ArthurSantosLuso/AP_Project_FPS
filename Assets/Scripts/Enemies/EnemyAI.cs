@@ -58,7 +58,7 @@ public class EnemyAI : PausableMonoBehaviour
 
     private void Update()
     {
-        UpdateAnimator();
+        if (animator != null) UpdateAnimator();
 
         if (GameState.IsPaused || _isDodging || !agent.enabled || !agent.isOnNavMesh) return;
 

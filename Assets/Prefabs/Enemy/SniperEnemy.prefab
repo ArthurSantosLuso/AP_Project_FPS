@@ -33,7 +33,7 @@ RectTransform:
   m_Father: {fileID: 3461633647814865887}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -26190,7 +26190,7 @@ VFXRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5533117892071548346}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -27000,13 +27000,15 @@ GameObject:
   - component: {fileID: 1411721939806916870}
   - component: {fileID: 7054648845745236745}
   - component: {fileID: 2985931801606116398}
+  - component: {fileID: 8754403549798693372}
+  - component: {fileID: 2827321428364751651}
   m_Layer: 6
   m_Name: SniperEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2996880501758444614
 Transform:
   m_ObjectHideFlags: 0
@@ -27148,13 +27150,15 @@ MonoBehaviour:
   fieldOfView: 120
   minPreferredDistance: 25
   maxPreferredDistance: 50
+  loseSightTime: 2
+  senseRange: 3
   turnSpeed: 8
   eyeHeight: 0.35
   patrolRadius: 3
   patrolWaitTime: 1
   dodgeDuration: 0.4
-  dodgeDistance: 1.5
-  animator: {fileID: 6218342805786625229}
+  parryChance: 0
+  animator: {fileID: 0}
   walkSpeed: 2
   runSpeed: 4
   animationDamp: 0.1
@@ -27177,7 +27181,7 @@ MonoBehaviour:
   fireRate: 1
   effect: {fileID: 1748013707151425972}
   shotAudio: {fileID: 8300000, guid: f7f72b84062a8ed4a9f60d242cd43b08, type: 3}
-  animator: {fileID: 6218342805786625229}
+  animator: {fileID: 0}
 --- !u!114 &1411721939806916870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27201,7 +27205,8 @@ MonoBehaviour:
     multiplier: 1
   - bullet: {fileID: 11400000, guid: 1b72f7c99735c56438935e1c03c89f9a, type: 2}
     multiplier: 1
-  dodgeChance: 0.05
+  dodgeChance: 0
+  dodgeCooldown: 1.5
   knockbackDistance: 0.1
   knockbackDuration: 0.15
 --- !u!114 &7054648845745236745
@@ -27235,8 +27240,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Freezable
   unfreezeGraceTime: 0.1
   entityAnimator: {fileID: 6218342805786625229}
-  frozenVFX: {fileID: 5132673496616156292, guid: 893ce42d03b5a844fbea203a9e510f78, type: 3}
+  frozenVFX: {fileID: 421561508518432709, guid: 658a10cc607962d42a34a11aa0da51e4, type: 3}
   agent: {fileID: 1332440993715085664}
+--- !u!114 &8754403549798693372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739306258708212878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5c8536bc11127c428877542d49d83b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Condition
+  shouldConcludeWhenDestroyed: 1
+--- !u!114 &2827321428364751651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7739306258708212878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5c8536bc11127c428877542d49d83b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Condition
+  shouldConcludeWhenDestroyed: 1
 --- !u!1 &7917092214028601943
 GameObject:
   m_ObjectHideFlags: 0
@@ -27356,7 +27387,9 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   maxAimDistance: 100
+  equipOnCollect: 1
   cylinderSize: 6
+  absorbPoint: {fileID: 0}
 --- !u!114 &3577895398960475605
 MonoBehaviour:
   m_ObjectHideFlags: 0
