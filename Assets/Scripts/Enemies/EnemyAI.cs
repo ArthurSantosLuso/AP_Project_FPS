@@ -10,7 +10,7 @@ public class EnemyAI : PausableMonoBehaviour
         Engaged,
         Search
     }
-
+    
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private EnemyShooter shooter;
     [SerializeField] private EnemyHealth enemyHealth;
@@ -21,7 +21,10 @@ public class EnemyAI : PausableMonoBehaviour
     [SerializeField] private float maxPreferredDistance = 9f;
     [SerializeField] private float loseSightTime = 2f;
     [SerializeField] private float senseRange = 3f;
-
+    
+    [SerializeField] private float hearingRange = 15f;
+    [SerializeField] private float closeRange = 5f;
+    [SerializeField] private float investigateDistance = 10f;
 
     [SerializeField] private float turnSpeed = 8f;
     [SerializeField] private float eyeHeight = 0.5f;
@@ -267,16 +270,52 @@ public class EnemyAI : PausableMonoBehaviour
         return distanceToPlayer <= senseRange || CanSeePlayer();
     }
 
+    public void OnHeardShot(Vector3 origin)
+    {
+        float distanceToPlayer = Vector3.Distance(transform.position, _player.position);
+
+        if (distanceToPlayer <= closeRange)
+        {
+            EnterEngaged();
+            return;
+        }
+
+        if (distanceToPlayer <= hearingRange && _state != EnemyState.Engaged)
+            InvestigateShot(origin);
+    }
+
+    private void InvestigateShot(Vector3 origin)
+    {
+        Vector3 toShooter = origin - transform.position;
+        toShooter.y = 0f;
+        transform.rotation = Quaternion.LookRotation(toShooter);
+
+        if (!NavMesh.SamplePosition(origin, out NavMeshHit hit, 3f, NavMesh.AllAreas)) return;
+
+        _lastSeenPosition = hit.position;
+        EnterSearch();
+    }
+
     private void OnDrawGizmosSelected()
     {
+        // Draw detection range 
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, detectionRange);
+        // Draw attack range
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, attackRange);
+        // Draw patrol radius
         Gizmos.color = Color.green;
         Gizmos.DrawWireSphere(transform.position, patrolRadius);
+        // Draw sense range
         Gizmos.color = Color.white;
         Gizmos.DrawWireSphere(transform.position, senseRange);
+        // Draw hearing high range
+        Gizmos.color = Color.blue;
+        Gizmos.DrawWireSphere(transform.position, hearingRange);
+        // Draw hearing close range
+        Gizmos.color = Color.black;
+        Gizmos.DrawWireSphere(transform.position, closeRange);
 
         //eyesight
         Vector3 eyePosition = transform.position + Vector3.up * eyeHeight;
