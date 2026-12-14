@@ -59,7 +59,7 @@ public class CameraEffects : MonoBehaviour
         if (movement.IsDashing) targetFov = _normalFov + dashFovBoost;
         else if (playerInput.AimHeld) targetFov = aimFov;
 
-        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFov, fovSpeed * Time.deltaTime);
+        playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFov, fovSpeed * Time.unscaledDeltaTime);
     }
 
     private void UpdateTilt()
@@ -67,7 +67,7 @@ public class CameraEffects : MonoBehaviour
         float tiltAmount = movement.IsDashing ? dashTilt : strafeTilt;
         float targetTilt = -movement.MovementInput.x * tiltAmount;
 
-        _tilt = Mathf.Lerp(_tilt, targetTilt, tiltSpeed * Time.deltaTime);
+        _tilt = Mathf.Lerp(_tilt, targetTilt, tiltSpeed * Time.unscaledDeltaTime);
     }
 
     private void UpdateLandingDip()
@@ -76,13 +76,13 @@ public class CameraEffects : MonoBehaviour
             _landingDip = Mathf.Clamp(-movement.VerticalSpeed * landingDipPerSpeed, 0f, maxLandingDip);
 
         _wasGrounded = movement.IsGrounded;
-        _landingDip = Mathf.Lerp(_landingDip, 0f, landingRecoverSpeed * Time.deltaTime);
+        _landingDip = Mathf.Lerp(_landingDip, 0f, landingRecoverSpeed * Time.unscaledDeltaTime);
     }
 
     private void UpdateSpeedLines()
     {
         float targetAlpha = movement.IsDashing ? 1f : 0f;
-        speedLines.alpha = Mathf.Lerp(speedLines.alpha, targetAlpha, speedLinesFadeSpeed * Time.deltaTime);
+        speedLines.alpha = Mathf.Lerp(speedLines.alpha, targetAlpha, speedLinesFadeSpeed * Time.unscaledDeltaTime);
 
         if (movement.IsDashing)
             speedLines.transform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));

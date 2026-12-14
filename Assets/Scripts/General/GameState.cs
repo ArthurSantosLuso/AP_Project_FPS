@@ -1,14 +1,26 @@
+using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
 public static class GameState
 {
     public static bool IsPaused { get; private set; }
+    public static float GameplayTimeScale { get; private set; } = 1f;
     public static event System.Action<bool> OnPauseChanged;
 
     public static void SetPaused(bool paused) => Apply(paused, force: false);
 
     // Use for initialization: Applies side effects even if the value is unchanged
-    public static void Initialize(bool paused) => Apply(paused, force: true);
+    public static void Initialize(bool paused)
+    {
+        GameplayTimeScale = 1f;
+        Apply(paused, force: true);
+    }
+
+    public static void SetGameplayTimeScale(float scale)
+    {
+        GameplayTimeScale = scale;
+        if (!IsPaused) Time.timeScale = scale;
+    }
 
     private static void Apply(bool paused, bool force)
     {

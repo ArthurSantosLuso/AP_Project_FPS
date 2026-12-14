@@ -101,13 +101,15 @@ public class RevolverShot : Ability, IAmmoReceiver
         if (CanAttack())
         {
             // Set next shot time
-            _nextFireTime = Time.time + 1f / fireRate;
+            _nextFireTime = Time.unscaledTime + 1f / fireRate;
             // Spawn bullet call
             SpawnBullet();
             // Play the shot audio
             PlayActionAudio();
             // Alert nearby enemies that a shot was fired
             AlertNearbyEnemies();
+
+            SlowMotion.Instance.End();
         }
         else
         {
@@ -123,7 +125,7 @@ public class RevolverShot : Ability, IAmmoReceiver
     {
         if (GetBulletAt(0) == null) return false;
         // Player cannot shot if has no ammo or the time for next shot is not full yet
-        if (Time.time < _nextFireTime || GetAmmoAt(0) < 1) return false;
+        if (Time.unscaledTime < _nextFireTime || GetAmmoAt(0) < 1) return false;
         else return true; 
     }
 

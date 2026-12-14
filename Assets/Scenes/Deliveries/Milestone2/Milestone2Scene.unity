@@ -708,6 +708,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 89743672059001645ad205b9bb61c596, type: 3}
+--- !u!1 &534921612 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2272615427460871889, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
+  m_PrefabInstance: {fileID: 571718847}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &534921621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 534921612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ac991584e777e74c9edd1c664d0aed9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IgnoreSlowMotion
 --- !u!1001 &542152454
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -881,7 +898,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 782973069009565129, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -219.98901
+      value: -219.98904
       objectReference: {fileID: 0}
     - target: {fileID: 1443176173228280698, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
       propertyPath: m_Camera
@@ -990,7 +1007,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2272615427460871889, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 534921621}
   m_SourcePrefab: {fileID: 100100000, guid: 6c2f94b94f2e7d040bc03d9783848f0f, type: 3}
 --- !u!114 &571718848 stripped
 MonoBehaviour:
@@ -2589,6 +2609,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1782439601}
   - component: {fileID: 1782439600}
+  - component: {fileID: 1782439602}
   m_Layer: 0
   m_Name: LevelManager
   m_TagString: Untagged
@@ -2626,6 +2647,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1782439602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1782439599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7089b284e0adc3c49b18f093728460d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlowMotion
+  slowScale: 0.2
+  duration: 2
 --- !u!1001 &1816518297
 PrefabInstance:
   m_ObjectHideFlags: 0

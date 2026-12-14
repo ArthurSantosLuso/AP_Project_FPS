@@ -47,12 +47,12 @@ public class FirstPersonMovement : MonoBehaviour
     {
         if (_dashTimer > 0f)
         {
-            _dashTimer -= Time.deltaTime;
-            controller.Move(_dashDirection * dashSpeed * Time.deltaTime);
+            _dashTimer -= Time.unscaledDeltaTime;
+            controller.Move(_dashDirection * dashSpeed * Time.unscaledDeltaTime);
             return;
         }
 
-        _dashCooldownTimer -= Time.deltaTime;
+        _dashCooldownTimer -= Time.unscaledDeltaTime;
 
         Vector3 MoveVector = transform.TransformDirection(_playerMovementInput);
 
@@ -68,11 +68,11 @@ public class FirstPersonMovement : MonoBehaviour
         }
         else
         {
-            _velocity.y += gravity * -2f * Time.deltaTime;
+            _velocity.y += gravity * -2f * Time.unscaledDeltaTime;
         }
 
-        controller.Move(MoveVector * speed * Time.deltaTime);
-        controller.Move(_velocity * Time.deltaTime);
+        controller.Move(MoveVector * speed * Time.unscaledDeltaTime);
+        controller.Move(_velocity * Time.unscaledDeltaTime);
 
     }
     private void MoveCamera()

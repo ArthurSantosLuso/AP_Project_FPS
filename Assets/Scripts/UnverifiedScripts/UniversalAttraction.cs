@@ -1,5 +1,4 @@
 using UnityEngine;
-using static Unity.Collections.AllocatorManager;
 
 public class UniversalAttraction : MonoBehaviour
 {
@@ -47,9 +46,10 @@ public class UniversalAttraction : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GameState.IsPaused) return;
         if (!_pulling || _attractorPoint == null) return;
 
-        _pullTime += Time.deltaTime;
+        _pullTime += Time.unscaledDeltaTime;
         float t = Mathf.Clamp01(_pullTime / pullDuration);
 
         ApplyToRenderers(pullCurve.Evaluate(t));
