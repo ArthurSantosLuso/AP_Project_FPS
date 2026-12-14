@@ -21,7 +21,7 @@ public class ParryAbility : Ability
 
         if (!_canParry)
         {
-            _parryTimer += Time.deltaTime;
+            _parryTimer += Time.unscaledDeltaTime;
 
             if (_parryTimer > parryCooldown)
             {
@@ -61,6 +61,7 @@ public class ParryAbility : Ability
 
             parryable.Parry();
             AudioManager.Instance.PlaySound(parrySuccessAudio);
+            SlowMotion.Instance.Begin();
         }
     }
 }

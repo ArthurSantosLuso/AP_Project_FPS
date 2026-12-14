@@ -31,11 +31,11 @@ public class CameraSway : MonoBehaviour
             && _movement.MovementInput.sqrMagnitude > 0.01f;
 
         // Math to calculate the camera sway
-        _walkBlend = Mathf.Lerp(_walkBlend, isWalking ? 1f : 0f, blendSpeed * Time.deltaTime);
-        if (isWalking) _swayTimer += swayFrequency * Time.deltaTime;
+        _walkBlend = Mathf.Lerp(_walkBlend, isWalking ? 1f : 0f, blendSpeed * Time.unscaledDeltaTime);
+        if (isWalking) _swayTimer += swayFrequency * Time.unscaledDeltaTime;
 
         float sway = Mathf.Sin(_swayTimer) * _walkBlend;
-        float breath = Mathf.Sin(Time.time * breathFrequency) * (1f - _walkBlend);
+        float breath = Mathf.Sin(Time.unscaledTime * breathFrequency) * (1f - _walkBlend);
 
         // Apply the sway to camera transform
         transform.localPosition = new Vector3(sway * swayWidth, breath * breathHeight, 0f);

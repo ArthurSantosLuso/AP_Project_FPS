@@ -45,9 +45,11 @@ public class DamageFlash : MonoBehaviour
 
     private void Update()
     {
+        if (GameState.IsPaused) return;
+
         if (flashTimer > 0 && displayImage != null)
         {
-            flashTimer -= Time.deltaTime;
+            flashTimer -= Time.unscaledDeltaTime;
 
             Color c = displayImage.color;
             c.a = Mathf.Clamp01(flashTimer / maxTime);
