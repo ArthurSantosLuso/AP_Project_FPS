@@ -1542,6 +1542,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2848774945555658399, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      propertyPath: _parryAbility
+      value: 
+      objectReference: {fileID: 790070473}
+    - target: {fileID: 2848774945555658399, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      propertyPath: _weaponAnimator
+      value: 
+      objectReference: {fileID: 1938151264}
     - target: {fileID: 2873379133418613361, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
       propertyPath: healthSlider
       value: 
@@ -1590,10 +1598,18 @@ PrefabInstance:
       propertyPath: speedLines
       value: 
       objectReference: {fileID: 1299185215}
+    - target: {fileID: 5356693719774360497, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      propertyPath: actionFailedAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 088c1e7056ebd9c419c945f35af04e19, type: 3}
     - target: {fileID: 5852133748011755471, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
       propertyPath: ForceOpen
       value: 
       objectReference: {fileID: 1461138441}
+    - target: {fileID: 7039774284674349470, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8310918309783210065, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1601,7 +1617,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8200139906536595655, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 790070476}
   m_SourcePrefab: {fileID: 100100000, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
 --- !u!20 &707020986 stripped
 Camera:
@@ -1700,6 +1719,38 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6914011728353112389, guid: 89743672059001645ad205b9bb61c596, type: 3}
   m_PrefabInstance: {fileID: 788243658}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &790070468 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8200139906536595655, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+  m_PrefabInstance: {fileID: 707020985}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &790070473 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5356693719774360497, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+  m_PrefabInstance: {fileID: 707020985}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790070468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9c308ce828b4cc46a5042232794f646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParryAbility
+--- !u!114 &790070476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 790070468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f59cd74847ba74796eee78a47c4038, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParryReward
+  _parryAbility: {fileID: 790070473}
+  _bulletToAdd: {fileID: 11400000, guid: 1dd67aacaaf995346ac6e2158f9c7107, type: 2}
+  _revolver: {fileID: 236288107}
+  _amount: 2
 --- !u!1001 &822669916
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4840,6 +4891,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6914011728353112389, guid: 89743672059001645ad205b9bb61c596, type: 3}
   m_PrefabInstance: {fileID: 1924092445}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &1938151264 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 648136869337571774, guid: 8c839a7e36154a6409695a5299f92038, type: 3}
+  m_PrefabInstance: {fileID: 707020985}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1960803673
 PrefabInstance:

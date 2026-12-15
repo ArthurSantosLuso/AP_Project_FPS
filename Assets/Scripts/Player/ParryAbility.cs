@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class ParryAbility : Ability
@@ -6,11 +7,10 @@ public class ParryAbility : Ability
     [Header("Parrying")]
     [SerializeField] private float parryCooldown = 2f;
     [SerializeField] private AudioClip parrySuccessAudio;
-    [SerializeField] private ParryVFX parryVFX;
 
-    [Header("Remove Later")]
-    [SerializeField] private BulletData bulletToAddWhenParry;
-    [SerializeField] private RevolverShot revolver;
+
+    public event Action OnParryStarted;
+    public event Action<Parryable> OnParrySuccess;
 
     private float _parryTimer;
     private bool _canParry = true;
@@ -35,33 +35,24 @@ public class ParryAbility : Ability
     {
         if (CanAttack())
         {
-            parryVFX.TriggerParryFirstPartVFX();
             _canParry = false;
             PlayActionAudio();
+            OnParryStarted?.Invoke();
         }
     }
 
-    protected override bool CanAttack()
-    {
-        if (!_canParry) return false;
-        else return true;
-    }
+    protected override bool CanAttack() => _canParry;
 
     private void OnTriggerEnter(Collider other)
     {
         Parryable parryable = other.GetComponent<Parryable>();
 
-        if (parryable != null)
-        {
-            // Parried something
-            parryVFX.TriggerParrySecondPartVFX();
+        if (parryable == null) return;
 
-            // Absorve bullet logic...
-            revolver.AddAmmo(bulletToAddWhenParry, 2);
+        parryable.Parry();
+        AudioManager.Instance.PlaySound(parrySuccessAudio);
+        SlowMotion.Instance.Begin();
 
-            parryable.Parry();
-            AudioManager.Instance.PlaySound(parrySuccessAudio);
-            SlowMotion.Instance.Begin();
-        }
+        OnParrySuccess?.Invoke(parryable);
     }
 }
