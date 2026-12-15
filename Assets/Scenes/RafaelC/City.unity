@@ -6408,6 +6408,29 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aeb32af56d38b6f43a42429cbf7a851b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BuildingGenerator
+  wallMesh: {fileID: 8733429697405204941, guid: 13ba39d72b890b14a87220fcde7f6915, type: 3}
+  doorMesh: {fileID: 2619086233303812490, guid: 9fe2edaeab57fd84b903e46a1ff69208, type: 3}
+  windowMesh: {fileID: 1049928748687988745, guid: b3dbf61f37954944fa706f4992ec57d5, type: 3}
+  meshPoints:
+  - {x: 0, y: 0, z: 0}
+  - {x: -2.00004, y: 0, z: 0}
+  - {x: -4.002453, y: 0, z: 0}
+  - {x: -6.004498, y: 0, z: 0}
+  - {x: -8.006838, y: 0, z: 0}
+  - {x: -9.25, y: 0, z: 1.5663066}
+  - {x: -9.25, y: 0, z: 3.5655658}
+  - {x: -9.25, y: 0, z: 5.56686}
+  - {x: -9.25, y: 0, z: 7.569447}
+  - {x: -9.25, y: 0, z: 9.569589}
+  - {x: -7.63581, y: 0, z: 10.75}
+  - {x: -5.6336613, y: 0, z: 10.75}
+  - {x: -3.6314538, y: 0, z: 10.750001}
+  - {x: -1.6296358, y: 0, z: 10.75}
+  - {x: 0, y: 0, z: 9.591684}
+  - {x: 0, y: 0, z: 7.592379}
+  - {x: 0, y: 0, z: 5.589848}
+  - {x: 0, y: 0, z: 3.58836}
+  - {x: 0, y: 0, z: 1.589247}
 --- !u!114 &1453325073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6441,13 +6464,13 @@ MonoBehaviour:
         y: 0
         z: 0
       TangentIn:
-        x: -0
-        y: -0
-        z: -2.4097707
+        x: 0
+        y: 0
+        z: 0
       TangentOut:
         x: 0
         y: 0
-        z: 2.2314935
+        z: 0
       Rotation:
         value:
           x: 0
@@ -6457,15 +6480,15 @@ MonoBehaviour:
     - Position:
         x: -9.25
         y: 0
-        z: -0.75
+        z: 0
       TangentIn:
-        x: -0
-        y: -0
-        z: -2.2015944
+        x: 0
+        y: 0
+        z: 0
       TangentOut:
         x: 0
         y: 0
-        z: 2.369834
+        z: 0
       Rotation:
         value:
           x: 0
@@ -6473,17 +6496,17 @@ MonoBehaviour:
           z: -0
           w: 0.9136029
     - Position:
-        x: -9.5
+        x: -9.25
         y: 0
-        z: 10
+        z: 10.75
       TangentIn:
-        x: -0
-        y: -0
-        z: -2.447939
+        x: 0
+        y: 0
+        z: 0
       TangentOut:
         x: 0
         y: 0
-        z: 2.1486132
+        z: 0
       Rotation:
         value:
           x: 0
@@ -6491,17 +6514,17 @@ MonoBehaviour:
           z: 0
           w: 0.93440145
     - Position:
-        x: -1.25
+        x: 0
         y: 0
         z: 10.75
       TangentIn:
-        x: -0
-        y: -0
-        z: -2.108819
+        x: 0
+        y: 0
+        z: 0
       TangentOut:
         x: 0
         y: 0
-        z: 2.4103556
+        z: 0
       Rotation:
         value:
           x: 0
@@ -6509,13 +6532,13 @@ MonoBehaviour:
           z: 0
           w: 0.42982945
     m_MetaData:
-    - Mode: 4
+    - Mode: 1
       Tension: 0.5
-    - Mode: 0
+    - Mode: 1
       Tension: 0.5
-    - Mode: 0
+    - Mode: 1
       Tension: 0.5
-    - Mode: 0
+    - Mode: 1
       Tension: 0.5
     m_Closed: 1
     m_IntData:
