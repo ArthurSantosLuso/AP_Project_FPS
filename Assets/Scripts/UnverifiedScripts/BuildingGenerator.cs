@@ -26,7 +26,7 @@ public class BuildingGenerator : MonoBehaviour
     private GameObject childMesh;
 
     [SerializeField]
-    private int windowDistribution; //0 = no window; 1 = randomly generate; >1 generate evenly
+    private int windowDistribution; //0 = no windows; 1 = randomly generate; >1 generate evenly
     [SerializeField]
     private int doorDistribution;
     [SerializeField]
@@ -136,9 +136,9 @@ public class BuildingGenerator : MonoBehaviour
         Matrix4x4 offSetMatrix;
         CombineInstance combineInstance;
 
-        Mesh wallInstance = GetInstance(wallMesh, ref cachedWall, ref cachedWallSource); //Instantiate(wallMesh);
-        Mesh windowInstance = GetInstance(windowMesh, ref cachedWindow, ref cachedWindowSource);//Instantiate(windowMesh);
-        Mesh doorInstance = GetInstance(doorMesh, ref cachedDoor, ref cachedDoorSource); //Instantiate(doorMesh);
+        Mesh wallInstance = GetInstance(wallMesh, ref cachedWall, ref cachedWallSource);
+        Mesh windowInstance = GetInstance(windowMesh, ref cachedWindow, ref cachedWindowSource); 
+        Mesh doorInstance = GetInstance(doorMesh, ref cachedDoor, ref cachedDoorSource); 
 
         if (windowInstance == null) windowInstance = wallInstance;
         if (doorInstance == null) doorInstance = wallInstance;
@@ -189,7 +189,7 @@ public class BuildingGenerator : MonoBehaviour
                     }
                 }
 
-                position = meshPoints[mesh] + new Vector3(0, floor * wallInstance.bounds.size.y) /*- direction.normalized * (wallInstance.bounds.min.x * scale.x)*/;
+                position = meshPoints[mesh] + new Vector3(0, floor * wallInstance.bounds.size.y);
 
                 Vector3 lookDirection = new Vector3(-direction.z, direction.y, direction.x);
                 offSetMatrix = Matrix4x4.TRS(position, Quaternion.LookRotation(lookDirection), scale);
