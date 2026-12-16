@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.Splines;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
 using UnityEngine.Rendering;
 
 [RequireComponent(typeof(SplineContainer)), ExecuteInEditMode]
@@ -9,8 +8,8 @@ public class BuildingGenerator : MonoBehaviour
 {
     private SplineContainer buildingContainer;
     private float meshDistance;
-    private List<Vector3> meshTangents;
-    private GameObject childMesh;
+    private Mesh cachedWall, cachedWindow, cachedDoor;
+    private Mesh cachedWallSource, cachedWindowSource, cachedDoorSource;
 
     [SerializeField]
     private Mesh wallMesh;
@@ -18,25 +17,72 @@ public class BuildingGenerator : MonoBehaviour
     private Mesh doorMesh;
     [SerializeField]
     private Mesh windowMesh;
+
     [SerializeField]
     private List<Vector3> meshPoints;
+    private List<Vector3> meshTangents;
+    
+    [SerializeField]
+    private GameObject childMesh;
+
+    [SerializeField]
+    private int windowDistribution; //0 = no window; 1 = randomly generate; >1 generate evenly
+    [SerializeField]
+    private int doorDistribution;
+    [SerializeField]
+    private int maxDoor;
+
+    [SerializeField, Min(1)]
+    private int floorsNumber = 1;
+
+    public List<Vector3> Points => meshPoints;
+    public int NumFloors
+    {  
+        get { return floorsNumber; }
+        set { floorsNumber = value; }
+    }
+
+    public float Height => wallMesh == null ? 4 : wallMesh.bounds.size.y;
 
     private void Awake()
     {
         buildingContainer = gameObject.GetComponent<SplineContainer>();
     }
+    private void OnEnable()
+    {
+        Spline.Changed += OnSplineChanged;
+    }
 
-    private void OnValidate()
+    private void OnDisable()
+    {
+        Spline.Changed -= OnSplineChanged;
+    }
+
+    private void OnSplineChanged(Spline spline, int value, SplineModification modification)
+    {
+        if (buildingContainer == null || wallMesh == null) return;
+
+        if (spline == buildingContainer.Spline)
+        {
+            meshDistance = wallMesh.bounds.size.x;
+            CalculatePoints();
+            GenerateMesh();
+        }
+    }
+
+    public void OnValidate()
     {
         if (buildingContainer == null)
         {
             buildingContainer = gameObject.GetComponent<SplineContainer>();
         }
 
-        if (buildingContainer == null) return;
+        if (buildingContainer == null || wallMesh == null) return;
+
         meshDistance = wallMesh.bounds.size.x;
 
         CalculatePoints();
+        GenerateMesh();
     }
 
     private void CalculatePoints()
@@ -64,10 +110,24 @@ public class BuildingGenerator : MonoBehaviour
 
     private void GenerateMesh()
     {
+        if (meshPoints == null || meshPoints.Count == 0) return;
+
         if (childMesh == null)
         {
             childMesh = new GameObject("Mesh", typeof(MeshRenderer), typeof(MeshFilter));
             childMesh.transform.SetParent(transform, false);
+        }
+
+        MeshFilter filter = childMesh.GetComponent<MeshFilter>();
+
+        if (filter == null)
+        {
+            filter = childMesh.AddComponent<MeshFilter>();
+        }
+
+        if (childMesh.GetComponent<MeshRenderer>() == null)
+        {
+            childMesh.AddComponent<MeshRenderer>();
         }
 
         List<CombineInstance> instances = new();
@@ -75,28 +135,81 @@ public class BuildingGenerator : MonoBehaviour
         Vector3 position;
         Matrix4x4 offSetMatrix;
         CombineInstance combineInstance;
-        Mesh meshInstance = Instantiate(wallMesh);
 
-        for (int mesh = 0; mesh < meshPoints.Count; mesh++)
+        Mesh wallInstance = GetInstance(wallMesh, ref cachedWall, ref cachedWallSource); //Instantiate(wallMesh);
+        Mesh windowInstance = GetInstance(windowMesh, ref cachedWindow, ref cachedWindowSource);//Instantiate(windowMesh);
+        Mesh doorInstance = GetInstance(doorMesh, ref cachedDoor, ref cachedDoorSource); //Instantiate(doorMesh);
+
+        if (windowInstance == null) windowInstance = wallInstance;
+        if (doorInstance == null) doorInstance = wallInstance;
+
+        Mesh meshBuilding;
+
+        int doorCount = 0;
+
+        for (int floor = 0; floor < floorsNumber; floor++)
         {
-            Vector3 direction = meshPoints[mesh] - meshPoints[mesh - 1];
-            position = meshPoints[mesh];
-
-            Vector3 lookDirection = new Vector3 (-direction.z, direction.y, direction.x);
-            offSetMatrix = Matrix4x4.TRS(position, Quaternion.LookRotation(lookDirection), Vector3.one);
-
-            //Separate each piece into a sub-mesh
-            for (int subMesh = 0; subMesh < meshInstance.subMeshCount; subMesh++)
+            for (int mesh = 0; mesh < meshPoints.Count; mesh++)
             {
-                combineInstance = new CombineInstance();
-                combineInstance.mesh = meshInstance;
-                combineInstance.transform = offSetMatrix;
-                combineInstance.subMeshIndex = subMesh;
-                instances.Add(combineInstance);
+                Vector3 direction;
+                Vector3 scale = Vector3.one;
+
+                if (mesh == meshPoints.Count - 1)
+                {
+                    meshBuilding = wallInstance;
+                    float distance = Vector3.Distance(meshPoints[0], meshPoints[meshPoints.Count - 1]);
+
+                    // skip if the gap is too small
+                    if (distance < 0.01f) continue;
+
+                    direction = meshPoints[0] - meshPoints[mesh];
+                    scale.x = distance / wallInstance.bounds.size.x;
+                }
+                else
+                {
+                    direction = meshPoints[mesh + 1] - meshPoints[mesh];
+
+                    if (windowDistribution == 0)
+                    {
+                        meshBuilding = wallInstance;
+                    }
+                    else if ((windowDistribution > 1 && mesh % windowDistribution == 0) || (windowDistribution == 1 && UnityEngine.Random.Range(0f, 1f) > 0.5f))
+                    {
+                        meshBuilding = windowInstance;
+                    }
+                    else
+                    {
+                        meshBuilding = wallInstance;
+                    }
+
+                    if (floor == 0 && ((doorDistribution > 1 && mesh % doorDistribution == 0) || (doorDistribution == 1 && UnityEngine.Random.Range(0f, 1f) > 0.5f)) && doorCount < maxDoor)
+                    {
+                        meshBuilding = doorInstance;
+                        doorCount++;
+                    }
+                }
+
+                position = meshPoints[mesh] + new Vector3(0, floor * wallInstance.bounds.size.y) - direction.normalized * (wallInstance.bounds.min.x * scale.x);
+
+                Vector3 lookDirection = new Vector3(-direction.z, direction.y, direction.x);
+                offSetMatrix = Matrix4x4.TRS(position, Quaternion.LookRotation(lookDirection), scale);
+
+                //Separate each piece into a sub-mesh
+                for (int subMesh = 0; subMesh < meshBuilding.subMeshCount; subMesh++)
+                {
+                    combineInstance = new CombineInstance();
+                    combineInstance.mesh = meshBuilding;
+                    combineInstance.transform = offSetMatrix;
+                    combineInstance.subMeshIndex = subMesh;
+                    instances.Add(combineInstance);
+                }
             }
         }
 
-        //instances = CombineBySubMeshIndex(instances, true);
+        if (instances.Count == 0) return;
+
+        instances = CombineBySubMeshIndex(instances);
+
         List<SubMeshDescriptor> subMeshes = InstancesToSubMeshData(instances);
 
         Mesh finalMesh = new Mesh();
@@ -106,8 +219,18 @@ public class BuildingGenerator : MonoBehaviour
         finalMesh.CombineMeshes(instances.ToArray(), false);
         finalMesh.SetSubMeshes(subMeshes.ToArray());
 
-        MeshFilter filter = childMesh.GetComponent<MeshFilter>();
+        foreach (CombineInstance temporary in instances)
+        {
+            SafeDestroy(temporary.mesh);
+        }
+        
+        Mesh previous = filter.sharedMesh;
         filter.sharedMesh = finalMesh;
+
+        if (previous != null && previous.name == "Wall Mesh")
+        {
+            SafeDestroy(previous);
+        }
     }
 
     private List<CombineInstance> CombineBySubMeshIndex(List<CombineInstance> meshes)
@@ -140,7 +263,7 @@ public class BuildingGenerator : MonoBehaviour
             CombineInstance newInstance = new CombineInstance();
             newInstance.transform = Matrix4x4.identity;
             newInstance.mesh = mesh;
-            newInstance.subMeshIndex = combineInstances[0].subMeshIndex;
+            newInstance.subMeshIndex = 0;
             instance.Add(newInstance);
         }
 
@@ -166,22 +289,26 @@ public class BuildingGenerator : MonoBehaviour
         return descriptors;
     }
 
-    private void OnEnable()
+    private static Mesh GetInstance (Mesh source, ref Mesh cached, ref Mesh cachedSource)
     {
-        Spline.Changed += OnSplineChanged;
-    }
-
-    private void OnDisable()
-    {
-        Spline.Changed -= OnSplineChanged;
-    }
-
-    private void OnSplineChanged (Spline spline, int value, SplineModification modification)
-    {
-        if (spline == buildingContainer.Spline && modification == SplineModification.KnotModified)
+        if (source == null) return null;
+        
+        if (cached == null || cachedSource != source)
         {
-            CalculatePoints();
+            SafeDestroy(cached);
+            cached = Instantiate(source);
+            cachedSource = source;
         }
+
+        return cached;
+    }
+
+    private static void SafeDestroy (Mesh obj)
+    {
+        if (obj == null) return;
+
+        if (Application.isPlaying) Destroy(obj);
+        else DestroyImmediate(obj);
     }
 
     private void OnDrawGizmosSelected()
