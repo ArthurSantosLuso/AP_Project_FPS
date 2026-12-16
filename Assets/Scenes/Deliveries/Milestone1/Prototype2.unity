@@ -640,6 +640,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Game Manager
       objectReference: {fileID: 0}
+    - target: {fileID: 2569720310936642333, guid: 0c65e389725c37b48881bc0f02b2302b, type: 3}
+      propertyPath: inkVolume
+      value: 
+      objectReference: {fileID: 2060331112}
+    - target: {fileID: 2569720310936642333, guid: 0c65e389725c37b48881bc0f02b2302b, type: 3}
+      propertyPath: tintVolume
+      value: 
+      objectReference: {fileID: 469711981}
     - target: {fileID: 5850834277114635756, guid: 0c65e389725c37b48881bc0f02b2302b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.12839
@@ -680,14 +688,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7518046068177772142, guid: 0c65e389725c37b48881bc0f02b2302b, type: 3}
-      propertyPath: inkVolume
-      value: 
-      objectReference: {fileID: 2060331112}
-    - target: {fileID: 7518046068177772142, guid: 0c65e389725c37b48881bc0f02b2302b, type: 3}
-      propertyPath: tintVolume
-      value: 
-      objectReference: {fileID: 469711981}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

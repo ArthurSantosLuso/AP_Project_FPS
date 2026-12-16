@@ -1,9 +1,11 @@
 using UnityEngine;
 
-// Sits next to ParryAbility and reacts to the same successful parry trigger.
+// Listens to ParryAbility and plays all parry visuals/feel.
 public class ParryFeedback : MonoBehaviour
 {
     [Header("References")]
+    [SerializeField] private ParryAbility _parryAbility;
+    [SerializeField] private Animator _weaponAnimator;
     [SerializeField] private ParticleSystem _impactFramePrefab;
     [SerializeField] private GameObject _impactSparkPrefab;
     [SerializeField] private ParryPowerTransfer _powerTransfer;
@@ -14,11 +16,31 @@ public class ParryFeedback : MonoBehaviour
     [SerializeField] private float _hitStopDuration = 0.16f;
     [SerializeField] private float _shakeTrauma = 0.5f;
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.GetComponent<Parryable>() == null) return;
+    private static readonly int ParryHash = Animator.StringToHash("Parry");
+    private static readonly int AbsorbHash = Animator.StringToHash("Absorb");
 
-        Vector3 impactPoint = other.transform.position;
+    private void OnEnable()
+    {
+        _parryAbility.OnParryStarted += HandleParryStarted;
+        _parryAbility.OnParrySuccess += HandleParrySuccess;
+    }
+
+    private void OnDisable()
+    {
+        _parryAbility.OnParryStarted -= HandleParryStarted;
+        _parryAbility.OnParrySuccess -= HandleParrySuccess;
+    }
+
+    private void HandleParryStarted()
+    {
+        _weaponAnimator.SetTrigger(ParryHash);
+    }
+
+    private void HandleParrySuccess(Parryable parryable)
+    {
+        _weaponAnimator.SetTrigger(AbsorbHash);
+
+        Vector3 impactPoint = parryable.transform.position;
         SpawnUnscaled(_impactFramePrefab.gameObject, impactPoint, 1f);
         SpawnUnscaled(_impactSparkPrefab, impactPoint, _sparkScale);
 
