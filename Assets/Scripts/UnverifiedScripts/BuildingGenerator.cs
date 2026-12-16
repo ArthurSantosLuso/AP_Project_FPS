@@ -162,12 +162,12 @@ public class BuildingGenerator : MonoBehaviour
                     // skip if the gap is too small
                     if (distance < 0.01f) continue;
 
-                    direction = meshPoints[0] - meshPoints[mesh];
+                    direction = meshPoints[mesh] - meshPoints[0];
                     scale.x = distance / wallInstance.bounds.size.x;
                 }
                 else
                 {
-                    direction = meshPoints[mesh + 1] - meshPoints[mesh];
+                    direction = meshPoints[mesh] - meshPoints[mesh + 1];
 
                     if (windowDistribution == 0)
                     {
@@ -189,7 +189,7 @@ public class BuildingGenerator : MonoBehaviour
                     }
                 }
 
-                position = meshPoints[mesh] + new Vector3(0, floor * wallInstance.bounds.size.y) - direction.normalized * (wallInstance.bounds.min.x * scale.x);
+                position = meshPoints[mesh] + new Vector3(0, floor * wallInstance.bounds.size.y) /*- direction.normalized * (wallInstance.bounds.min.x * scale.x)*/;
 
                 Vector3 lookDirection = new Vector3(-direction.z, direction.y, direction.x);
                 offSetMatrix = Matrix4x4.TRS(position, Quaternion.LookRotation(lookDirection), scale);
