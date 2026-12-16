@@ -3349,65 +3349,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5c8536bc11127c428877542d49d83b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Condition
---- !u!1001 &2146109377307074495
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 206910932220266406, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5349507033577457759, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-      propertyPath: m_Name
-      value: DustEffect
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 2818519046660986095, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-    - {fileID: 3603057439043931959, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e280d6cba77920d4b881f1774d2b5936, type: 3}
 --- !u!1001 &2837972266907981936
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3587,7 +3528,6 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 2146109377307074495}
   - {fileID: 1233518228}
   - {fileID: 1782439601}
   - {fileID: 1849314988}
