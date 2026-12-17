@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b00045f12942b46c698459096c89274e, type: 3}
   m_Name: Custom Fog
   m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::FullScreenPassRendererFeature_OldGUID
-  m_Active: 0
+  m_Active: 1
   injectionPoint: 450
   fetchColorBuffer: 1
   requirements: 0
@@ -32,8 +32,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af24e90db4bf58443aff8888b8b7e207, type: 3}
   m_Name: VolumetricCloudsURP
   m_EditorClassIdentifier: VolumetricCloudsURP::VolumetricCloudsURP
-  m_Active: 1
-  material: {fileID: 2100000, guid: 3748131af20412e478461c6445c73923, type: 2}
+  m_Active: 0
+  material: {fileID: 0}
   renderingDebugger: 0
   reflectionProbe: 0
   resolutionScale: 0.5
@@ -73,7 +73,8 @@ MonoBehaviour:
   - {fileID: -8461632079453899089}
   - {fileID: 892349167997900842}
   - {fileID: -3767796104711672750}
-  m_RendererFeatureMap: ad6b866f10d7b46cafb61994743e928a2a582126d742620c526c8fc86719b6cb
+  - {fileID: 268753672245595342}
+  m_RendererFeatureMap: ad6b866f10d7b46cafb61994743e928a2a582126d742620c526c8fc86719b6cbcecc477e0aceba03
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -102,6 +103,27 @@ MonoBehaviour:
   m_DepthTextureFormat: 0
   m_AccurateGbufferNormals: 0
   m_IntermediateTextureMode: 0
+--- !u!114 &268753672245595342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a1614fc811f8f184697d9bee70ab9fe5, type: 3}
+  m_Name: DecalRendererFeature
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.DecalRendererFeature
+  m_Active: 1
+  m_Settings:
+    technique: 0
+    maxDrawDistance: 1000
+    decalLayers: 0
+    dBufferSettings:
+      surfaceData: 2
+    screenSpaceSettings:
+      normalBlend: 0
 --- !u!114 &892349167997900842
 MonoBehaviour:
   m_ObjectHideFlags: 0
