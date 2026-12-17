@@ -24212,6 +24212,10 @@ PrefabInstance:
       propertyPath: animator
       value: 
       objectReference: {fileID: 648136869337571774}
+    - target: {fileID: 5227190210807549347, guid: 200637d1a8332374e926b212d4436448, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5565131502870997951, guid: 200637d1a8332374e926b212d4436448, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -24241,6 +24245,10 @@ PrefabInstance:
       value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 7164721412351166348, guid: 200637d1a8332374e926b212d4436448, type: 3}
+      propertyPath: actionFailedAudio
+      value: 
+      objectReference: {fileID: 8300000, guid: 088c1e7056ebd9c419c945f35af04e19, type: 3}
+    - target: {fileID: 7164721412351166348, guid: 200637d1a8332374e926b212d4436448, type: 3}
       propertyPath: parrySuccessAudio
       value: 
       objectReference: {fileID: 8300000, guid: aa7ba15bbc6f67d4b8d8123b3e30ec94, type: 3}
@@ -24267,6 +24275,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6409826685247198458, guid: 200637d1a8332374e926b212d4436448, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4497329747208096359}
+    - targetCorrespondingSourceObject: {fileID: 6409826685247198458, guid: 200637d1a8332374e926b212d4436448, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6177389252505518121}
   m_SourcePrefab: {fileID: 100100000, guid: 200637d1a8332374e926b212d4436448, type: 3}
 --- !u!4 &3893056271542771335 stripped
 Transform:
@@ -24322,3 +24333,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ac991584e777e74c9edd1c664d0aed9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IgnoreSlowMotion
+--- !u!114 &6177389252505518121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8200139906536595655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f59cd74847ba74796eee78a47c4038, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ParryReward
+  _parryAbility: {fileID: 5356693719774360497}
+  _bulletToAdd: {fileID: 11400000, guid: 1dd67aacaaf995346ac6e2158f9c7107, type: 2}
+  _revolver: {fileID: 2357976757906568526}
+  _amount: 2

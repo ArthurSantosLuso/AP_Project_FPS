@@ -10,32 +10,29 @@ public class BuildingGenerator : MonoBehaviour
     private float meshDistance;
     private Mesh cachedWall, cachedWindow, cachedDoor;
     private Mesh cachedWallSource, cachedWindowSource, cachedDoorSource;
+    private Mesh cachedRoof, cachedRoofEdge;
+    private Mesh cachedRoofSource, cachedRoofEdgeSource;
 
-    [SerializeField]
-    private Mesh wallMesh;
-    [SerializeField]
-    private Mesh doorMesh;
-    [SerializeField]
-    private Mesh windowMesh;
+    [SerializeField] private Mesh wallMesh;
+    [SerializeField] private Mesh doorMesh;
+    [SerializeField] private Mesh windowMesh;
+    [SerializeField] private Mesh roofMesh;
+    [SerializeField] private Mesh roofEdgeMesh;
 
     [SerializeField]
     private List<Vector3> meshPoints;
     private List<Vector3> meshTangents;
     
-    [SerializeField]
-    private GameObject childMesh;
+    [SerializeField] private GameObject childMesh;
 
-    [SerializeField]
-    private int windowDistribution; //0 = no windows; 1 = randomly generate; >1 generate evenly
-    [SerializeField]
-    private int doorDistribution;
-    [SerializeField]
-    private int maxDoor;
+    [SerializeField] private int windowDistribution; //0 = no windows; 1 = randomly generate; >1 generate evenly
+    [SerializeField] private int doorDistribution;
+    [SerializeField] private int maxDoor;
 
-    [SerializeField, Min(1)]
-    private int floorsNumber = 1;
+    [SerializeField, Min(1)] private int floorsNumber = 1;
 
     public List<Vector3> Points => meshPoints;
+
     public int NumFloors
     {  
         get { return floorsNumber; }
@@ -143,12 +140,19 @@ public class BuildingGenerator : MonoBehaviour
         if (windowInstance == null) windowInstance = wallInstance;
         if (doorInstance == null) doorInstance = wallInstance;
 
+        Mesh roofInstance = GetInstance(roofMesh, ref cachedRoof, ref cachedRoofSource);
+        Mesh roofEdgeInstance = GetInstance(roofEdgeMesh, ref cachedRoofEdge, ref cachedRoofEdgeSource);
+
+        int rowCount = roofEdgeInstance != null ? floorsNumber + 1 : floorsNumber;
+
         Mesh meshBuilding;
 
         int doorCount = 0;
 
-        for (int floor = 0; floor < floorsNumber; floor++)
+        for (int floor = 0; floor < rowCount; floor++)
         {
+            bool isRoofEdgeRow = floor == floorsNumber;
+
             for (int mesh = 0; mesh < meshPoints.Count; mesh++)
             {
                 Vector3 direction;
@@ -156,7 +160,8 @@ public class BuildingGenerator : MonoBehaviour
 
                 if (mesh == meshPoints.Count - 1)
                 {
-                    meshBuilding = wallInstance;
+                    meshBuilding = isRoofEdgeRow ? roofEdgeInstance : wallInstance;
+
                     float distance = Vector3.Distance(meshPoints[0], meshPoints[meshPoints.Count - 1]);
 
                     // skip if the gap is too small
@@ -187,6 +192,8 @@ public class BuildingGenerator : MonoBehaviour
                         meshBuilding = doorInstance;
                         doorCount++;
                     }
+
+                    if (isRoofEdgeRow) meshBuilding = roofEdgeInstance;
                 }
 
                 position = meshPoints[mesh] + new Vector3(0, floor * wallInstance.bounds.size.y);
@@ -206,9 +213,14 @@ public class BuildingGenerator : MonoBehaviour
             }
         }
 
+        List<CombineInstance> roofInstances = new();
+
+        AddRoof(roofInstances, roofInstance, meshPoints[0].y + floorsNumber * wallInstance.bounds.size.y);
+
         if (instances.Count == 0) return;
 
         instances = CombineBySubMeshIndex(instances);
+        instances.AddRange(CombineBySubMeshIndex(roofInstances));
 
         List<SubMeshDescriptor> subMeshes = InstancesToSubMeshData(instances);
 
@@ -287,6 +299,94 @@ public class BuildingGenerator : MonoBehaviour
         }
 
         return descriptors;
+    }
+
+    private void AddRoof(List<CombineInstance> roofInstances, Mesh roofInstance, float roofHeight)
+    {
+        if (roofInstance == null || meshPoints.Count < 3) return;
+
+        Vector3 tileSize = roofInstance.bounds.size;
+
+        if (tileSize.x < 0.001f || tileSize.z < 0.001f) return;
+
+        Vector3 gridRight = meshPoints[1] - meshPoints[0];
+        gridRight.y = 0f;
+
+        if (gridRight.sqrMagnitude < 0.0001f) return;
+
+        gridRight.Normalize();
+
+        Vector3 gridForward = Vector3.Cross(gridRight, Vector3.up);
+
+        List<Vector2> outline = new();
+
+        Vector2 outlineMin = new Vector2(float.MaxValue, float.MaxValue);
+        Vector2 outlineMax = new Vector2(float.MinValue, float.MinValue);
+
+        foreach (Vector3 point in meshPoints)
+        {
+            Vector2 gridPoint = new Vector2(Vector3.Dot(point, gridRight), Vector3.Dot(point, gridForward));
+
+            outline.Add(gridPoint);
+            outlineMin = Vector2.Min(outlineMin, gridPoint);
+            outlineMax = Vector2.Max(outlineMax, gridPoint);
+        }
+
+        int tileColumns = Mathf.CeilToInt((outlineMax.x - outlineMin.x) / tileSize.x);
+        int tileRows = Mathf.CeilToInt((outlineMax.y - outlineMin.y) / tileSize.z);
+
+        if ((long)tileColumns * tileRows > 2000)
+        {
+            Debug.LogWarning("BuildingGenerator: roof tile is too small for this building, roof skipped");
+            return;
+        }
+
+        Quaternion tileRotation = Quaternion.LookRotation(gridForward, Vector3.up);
+
+        Vector3 pivotOffset = tileRotation * roofInstance.bounds.min;
+
+        for (int row = 0; row < tileRows; row++)
+        {
+            for (int column = 0; column < tileColumns; column++)
+            {
+                Vector2 cellCorner = new Vector2(outlineMin.x + column * tileSize.x, outlineMin.y + row * tileSize.z);
+                Vector2 cellCenter = cellCorner + new Vector2(tileSize.x, tileSize.z) * 0.5f;
+
+                if (!IsInsidePolygon(cellCenter, outline)) continue;
+
+                Vector3 cornerPosition = gridRight * cellCorner.x + gridForward * cellCorner.y + Vector3.up * roofHeight;
+                Matrix4x4 tileMatrix = Matrix4x4.TRS(cornerPosition - pivotOffset, tileRotation, Vector3.one);
+
+                for (int subMesh = 0; subMesh < roofInstance.subMeshCount; subMesh++)
+                {
+                    CombineInstance tile = new CombineInstance();
+                    tile.mesh = roofInstance;
+                    tile.transform = tileMatrix;
+                    tile.subMeshIndex = subMesh;
+                    roofInstances.Add(tile);
+                }
+            }
+        }
+    }
+
+    private static bool IsInsidePolygon(Vector2 point, List<Vector2> polygon)
+    {
+        bool inside = false;
+
+        for (int vertexIndex = 0, previousIndex = polygon.Count - 1; vertexIndex < polygon.Count; previousIndex = vertexIndex++)
+        {
+            Vector2 vertex = polygon[vertexIndex];
+            Vector2 previousVertex = polygon[previousIndex];
+
+            bool crossesHeight = (vertex.y > point.y) != (previousVertex.y > point.y);
+
+            if (crossesHeight && point.x < (previousVertex.x - vertex.x) * (point.y - vertex.y) / (previousVertex.y - vertex.y) + vertex.x)
+            {
+                inside = !inside;
+            }
+        }
+
+        return inside;
     }
 
     private static Mesh GetInstance (Mesh source, ref Mesh cached, ref Mesh cachedSource)
