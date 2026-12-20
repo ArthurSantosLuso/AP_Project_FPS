@@ -1,13 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 
 public class PlayerHealth : ValueBase, IDamageable, IHealable
 {
     [Header("UI Params")]
     [SerializeField] private Slider healthSlider;
-
-    private bool _invulnerability = false;
 
     private void Update()
     {
@@ -29,27 +26,13 @@ public class PlayerHealth : ValueBase, IDamageable, IHealable
     // Reduce player hp
     public void Damage(float damageValue)
     {
-        if (_invulnerability) return; // Don't apply damage if player is invunerable
-        
-        base.ReduceValue(damageValue);
+        // Reduce health value
+        base.ReduceValue(damageValue, out bool applied);
+        // If health did not change, don't continue
+        if (!applied) return;
+
         OnValueChanged?.Invoke(0, currentValue, maxValue);
         healthSlider.value = currentValue;
-
-        //if (ScreenShake.Instance != null) //trigger camera shake
-        //{
-        //    // Multiplies by the value of the damage
-        //    // Big damage = big shake, Small damage = small shake
-        //    ScreenShake.Instance.Shake(damageValue * shakeIntensityMultiplier, shakeDuration);
-        //}
-
-        //if (DamageFlash.Instance != null) //trigger image damage flash
-        //{
-        //    // if health is above or equal to 50
-        //    bool isLowHealth = (currentValue / (float)maxValue) <= 0.5f;
-
-        //    // if health is bellow 50
-        //    DamageFlash.Instance.CallFlash(0.2f, isLowHealth);
-        //}
 
         if (CameraShake.Instance != null) //trigger camera shake
         {
@@ -90,7 +73,10 @@ public class PlayerHealth : ValueBase, IDamageable, IHealable
 
     public void AddHP(float value)
     {
-        base.IncreaseValue(value);
+        base.IncreaseValue(value, out bool applied);
+        // If health did not change, don't continue
+        if (!applied) return;
+
         OnValueChanged?.Invoke(0, currentValue, maxValue);
     }
 
@@ -112,8 +98,8 @@ public class PlayerHealth : ValueBase, IDamageable, IHealable
 
     public bool NeedsHealing() => currentValue < maxValue;
 
-    public void ToggleInvulnerability() => _invulnerability = !_invulnerability;
-
+    public void ToggleInvulnerability() => canBeAltered = !canBeAltered;
+    
     public bool HasBlood()
     {
         return true;

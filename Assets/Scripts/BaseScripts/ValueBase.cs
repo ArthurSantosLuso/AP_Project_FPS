@@ -10,6 +10,10 @@ public abstract class ValueBase : PausableMonoBehaviour
     protected float maxValue = 100;
 
     protected float currentValue;
+    /// <summary>
+    /// This flag marks if the value can change.
+    /// </summary>
+    protected bool canBeAltered = true;
 
     public float MaxValue => maxValue;
     public float CurrentValue => currentValue;
@@ -21,16 +25,30 @@ public abstract class ValueBase : PausableMonoBehaviour
         currentValue = maxValue;
     }
 
-    protected virtual void ReduceValue(float amount)
+    protected virtual void ReduceValue(float amount, out bool applied)
     {
+        if (!canBeAltered)
+        {
+            applied = false;
+            return;
+        }
+
         currentValue -= amount;
         currentValue = Mathf.Clamp(currentValue, 0, maxValue);
+        applied = true;
     }
 
-    protected virtual void IncreaseValue(float amount)
+    protected virtual void IncreaseValue(float amount, out bool applied)
     {
+        if (!canBeAltered)
+        {
+            applied = false;
+            return;
+        }
+
         currentValue += amount;
         currentValue = Mathf.Clamp(currentValue, 0, maxValue);
+        applied = true;
     }
 
     public void ModifyValue(float amount)

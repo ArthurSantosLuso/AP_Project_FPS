@@ -93,7 +93,9 @@ public class EnemyHealth : ValueBase, IDamageable, IDamageNotifier, IBulletResis
     {
         if (_isDead) return;
 
-        ReduceValue(damageValue);
+        ReduceValue(damageValue, out bool applied);
+
+        if (!applied) return;
 
         // Notify listeners before death handling,
         // so a killing blow still reaches them while the object exists.
