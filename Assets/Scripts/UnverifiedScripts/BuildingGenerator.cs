@@ -6,12 +6,12 @@ using UnityEngine.Rendering;
 [RequireComponent(typeof(SplineContainer)), ExecuteInEditMode]
 public class BuildingGenerator : MonoBehaviour
 {
-    private SplineContainer buildingContainer;
-    private float meshDistance;
-    private Mesh cachedWall, cachedWindow, cachedDoor;
-    private Mesh cachedWallSource, cachedWindowSource, cachedDoorSource;
-    private Mesh cachedRoof, cachedRoofEdge;
-    private Mesh cachedRoofSource, cachedRoofEdgeSource;
+    private SplineContainer _buildingContainer;
+    private float _meshDistance;
+    private Mesh _cachedWall, _cachedWindow, _cachedDoor;
+    private Mesh _cachedWallSource, _cachedWindowSource, _cachedDoorSource;
+    private Mesh _cachedRoof, _cachedRoofEdge;
+    private Mesh _cachedRoofSource, _cachedRoofEdgeSource;
 
     [SerializeField] private Mesh wallMesh;
     [SerializeField] private Mesh doorMesh;
@@ -43,7 +43,7 @@ public class BuildingGenerator : MonoBehaviour
 
     private void Awake()
     {
-        buildingContainer = gameObject.GetComponent<SplineContainer>();
+        _buildingContainer = gameObject.GetComponent<SplineContainer>();
     }
     private void OnEnable()
     {
@@ -57,11 +57,11 @@ public class BuildingGenerator : MonoBehaviour
 
     private void OnSplineChanged(Spline spline, int value, SplineModification modification)
     {
-        if (buildingContainer == null || wallMesh == null) return;
+        if (_buildingContainer == null || wallMesh == null) return;
 
-        if (spline == buildingContainer.Spline)
+        if (spline == _buildingContainer.Spline)
         {
-            meshDistance = wallMesh.bounds.size.x;
+            _meshDistance = wallMesh.bounds.size.x;
             CalculatePoints();
             GenerateMesh();
         }
@@ -69,14 +69,14 @@ public class BuildingGenerator : MonoBehaviour
 
     public void OnValidate()
     {
-        if (buildingContainer == null)
+        if (_buildingContainer == null)
         {
-            buildingContainer = gameObject.GetComponent<SplineContainer>();
+            _buildingContainer = gameObject.GetComponent<SplineContainer>();
         }
 
-        if (buildingContainer == null || wallMesh == null) return;
+        if (_buildingContainer == null || wallMesh == null) return;
 
-        meshDistance = wallMesh.bounds.size.x;
+        _meshDistance = wallMesh.bounds.size.x;
 
         CalculatePoints();
         GenerateMesh();
@@ -87,21 +87,21 @@ public class BuildingGenerator : MonoBehaviour
         meshPoints = new();
         meshTangents = new();
 
-        Spline spline = buildingContainer.Spline;
+        Spline spline = _buildingContainer.Spline;
 
         meshPoints.Add(spline.EvaluatePosition(0f));
         meshTangents.Add(spline.EvaluateTangent(0f));
 
-        if (meshDistance <= 0f) return;
+        if (_meshDistance <= 0f) return;
 
-        spline.GetPointAtLinearDistance(0f, meshDistance, out float target);
+        spline.GetPointAtLinearDistance(0f, _meshDistance, out float target);
 
         while (target < 1f)
         {
             meshPoints.Add(spline.EvaluatePosition(target));
             meshTangents.Add(spline.EvaluateTangent(target));
 
-            spline.GetPointAtLinearDistance(target, meshDistance, out target);
+            spline.GetPointAtLinearDistance(target, _meshDistance, out target);
         }
     }
 
@@ -133,15 +133,15 @@ public class BuildingGenerator : MonoBehaviour
         Matrix4x4 offSetMatrix;
         CombineInstance combineInstance;
 
-        Mesh wallInstance = GetInstance(wallMesh, ref cachedWall, ref cachedWallSource);
-        Mesh windowInstance = GetInstance(windowMesh, ref cachedWindow, ref cachedWindowSource); 
-        Mesh doorInstance = GetInstance(doorMesh, ref cachedDoor, ref cachedDoorSource); 
+        Mesh wallInstance = GetInstance(wallMesh, ref _cachedWall, ref _cachedWallSource);
+        Mesh windowInstance = GetInstance(windowMesh, ref _cachedWindow, ref _cachedWindowSource); 
+        Mesh doorInstance = GetInstance(doorMesh, ref _cachedDoor, ref _cachedDoorSource); 
 
         if (windowInstance == null) windowInstance = wallInstance;
         if (doorInstance == null) doorInstance = wallInstance;
 
-        Mesh roofInstance = GetInstance(roofMesh, ref cachedRoof, ref cachedRoofSource);
-        Mesh roofEdgeInstance = GetInstance(roofEdgeMesh, ref cachedRoofEdge, ref cachedRoofEdgeSource);
+        Mesh roofInstance = GetInstance(roofMesh, ref _cachedRoof, ref _cachedRoofSource);
+        Mesh roofEdgeInstance = GetInstance(roofEdgeMesh, ref _cachedRoofEdge, ref _cachedRoofEdgeSource);
 
         int rowCount = roofEdgeInstance != null ? floorsNumber + 1 : floorsNumber;
 

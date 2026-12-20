@@ -27001,7 +27001,6 @@ GameObject:
   - component: {fileID: 7054648845745236745}
   - component: {fileID: 2985931801606116398}
   - component: {fileID: 8754403549798693372}
-  - component: {fileID: 2827321428364751651}
   m_Layer: 6
   m_Name: SniperEnemy
   m_TagString: Untagged
@@ -27145,13 +27144,16 @@ MonoBehaviour:
   agent: {fileID: 1332440993715085664}
   shooter: {fileID: 1167206754039510620}
   enemyHealth: {fileID: 1411721939806916870}
-  attackRange: 50
-  detectionRange: 50
+  attackRange: 60
+  detectionRange: 60
   fieldOfView: 120
-  minPreferredDistance: 25
-  maxPreferredDistance: 50
+  minPreferredDistance: 50
+  maxPreferredDistance: 55
   loseSightTime: 2
-  senseRange: 3
+  senseRange: 30
+  hearingRange: 60
+  closeRange: 12.5
+  investigateDistance: 10
   turnSpeed: 8
   eyeHeight: 0.35
   patrolRadius: 3
@@ -27176,8 +27178,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooter
   projectilePrefab: {fileID: 5967845501091714881, guid: 0fa3ecf211be5c841b51a1768a04e970, type: 3}
   shotPoint: {fileID: 3081034822610706058}
-  minFireInterval: 2
-  maxFireInterval: 2
+  minFireInterval: 1
+  maxFireInterval: 1
   fireRate: 1
   effect: {fileID: 1748013707151425972}
   shotAudio: {fileID: 8300000, guid: 9e27931b8feaca84abf44cb8bb279453, type: 3}
@@ -27243,19 +27245,6 @@ MonoBehaviour:
   frozenVFX: {fileID: 421561508518432709, guid: 658a10cc607962d42a34a11aa0da51e4, type: 3}
   agent: {fileID: 1332440993715085664}
 --- !u!114 &8754403549798693372
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7739306258708212878}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5c8536bc11127c428877542d49d83b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Condition
-  shouldConcludeWhenDestroyed: 1
---- !u!114 &2827321428364751651
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
