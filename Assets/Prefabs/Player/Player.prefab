@@ -23622,6 +23622,10 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 470c0c71-2ab9-463e-bf3e-be3397ef660f
     m_ActionName: 'Player/PauseGame[/Keyboard/escape,/Keyboard/tab]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 02bdcdce-a1f6-442e-8f5b-bee7cb865483
+    m_ActionName: 'Player/WeaponWheel[/Keyboard/alt]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -24348,4 +24352,4 @@ MonoBehaviour:
   _parryAbility: {fileID: 5356693719774360497}
   _bulletToAdd: {fileID: 11400000, guid: 1dd67aacaaf995346ac6e2158f9c7107, type: 2}
   _revolver: {fileID: 2357976757906568526}
-  _amount: 4
+  _amount: 5
