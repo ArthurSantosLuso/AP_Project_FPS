@@ -690,7 +690,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6922516052934006792
 Transform:
   m_ObjectHideFlags: 0
@@ -3698,7 +3698,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6751476501425244073
 Transform:
   m_ObjectHideFlags: 0
@@ -6733,7 +6733,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3513570674310879075
 Transform:
   m_ObjectHideFlags: 0
@@ -26024,6 +26024,9 @@ PrefabInstance:
       addedObject: {fileID: 2325277830427044962}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cddf36dd6b3b28469d3cde37c87952f, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 8507127554554305868}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 0cddf36dd6b3b28469d3cde37c87952f, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 3070593560874679578}
   m_SourcePrefab: {fileID: 100100000, guid: 0cddf36dd6b3b28469d3cde37c87952f, type: 3}
 --- !u!1 &1721727376141269521 stripped
@@ -26050,7 +26053,28 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 10.979996, y: 56.09, z: 18.639984}
+  m_Size: {x: 9.3, y: 56.09, z: 18.639984}
+  m_Center: {x: 0, y: 28.045, z: -0.000015258789}
+--- !u!65 &8507127554554305868
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1721727376141269521}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 11, y: 56.09, z: 9.5}
   m_Center: {x: 0, y: 28.045, z: -0.000015258789}
 --- !u!208 &3070593560874679578
 NavMeshObstacle:
@@ -47435,6 +47459,9 @@ PrefabInstance:
       addedObject: {fileID: 195742887316673325}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e3b2e1b891af359498ddbd6efed7c53d, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 3574498348572830692}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e3b2e1b891af359498ddbd6efed7c53d, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 1386293950252556862}
   m_SourcePrefab: {fileID: 100100000, guid: e3b2e1b891af359498ddbd6efed7c53d, type: 3}
 --- !u!1 &3540054952489769759 stripped
@@ -47461,7 +47488,28 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 15.620003, y: 73.4784, z: 14}
+  m_Size: {x: 14, y: 73.4784, z: 14}
+  m_Center: {x: 0, y: 36.7392, z: 0}
+--- !u!65 &3574498348572830692
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3540054952489769759}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 15.5, y: 73.4784, z: 4.6}
   m_Center: {x: 0, y: 36.7392, z: 0}
 --- !u!208 &1386293950252556862
 NavMeshObstacle:
@@ -67647,6 +67695,9 @@ PrefabInstance:
       addedObject: {fileID: 8886917161818460497}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab0343dd7d19ca4fa689727c9cce4ac, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 6068776586737488690}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab0343dd7d19ca4fa689727c9cce4ac, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 6110534293371828565}
   m_SourcePrefab: {fileID: 100100000, guid: fab0343dd7d19ca4fa689727c9cce4ac, type: 3}
 --- !u!1 &6202908899926003321 stripped
@@ -67673,7 +67724,28 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 15.620005, y: 49.4784, z: 27.919989}
+  m_Size: {x: 14, y: 49.4784, z: 27.919989}
+  m_Center: {x: -0.0000009536745, y: 24.7392, z: 0}
+--- !u!65 &6068776586737488690
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6202908899926003321}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 15, y: 49.4784, z: 18.6}
   m_Center: {x: -0.0000009536745, y: 24.7392, z: 0}
 --- !u!208 &6110534293371828565
 NavMeshObstacle:
@@ -67871,6 +67943,9 @@ PrefabInstance:
       addedObject: {fileID: 2141131929736633678}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab0343dd7d19ca4fa689727c9cce4ac, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 3284103668283110782}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fab0343dd7d19ca4fa689727c9cce4ac, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 3613921683790699876}
   m_SourcePrefab: {fileID: 100100000, guid: fab0343dd7d19ca4fa689727c9cce4ac, type: 3}
 --- !u!1 &6302640063482822144 stripped
@@ -67897,7 +67972,28 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 15.620005, y: 49.4784, z: 27.919989}
+  m_Size: {x: 14, y: 49.4784, z: 27.919989}
+  m_Center: {x: -0.0000009536745, y: 24.7392, z: 0}
+--- !u!65 &3284103668283110782
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6302640063482822144}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 15, y: 49.4784, z: 18.6}
   m_Center: {x: -0.0000009536745, y: 24.7392, z: 0}
 --- !u!208 &3613921683790699876
 NavMeshObstacle:

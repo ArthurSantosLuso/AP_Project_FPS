@@ -22,6 +22,7 @@ public class Cheats : PausableMonoBehaviour
     {
         _health = GetComponent<PlayerHealth>();
         _revolver = GetComponentInChildren<RevolverShot>();
+        _revolver.AddAmmo(waterBullet, 99);
     }
 
     private void Update()
