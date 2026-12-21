@@ -555,6 +555,10 @@ PrefabInstance:
       propertyPath: resistances.Array.data[2].multiplier
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3239846232288062020, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
     - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -567,6 +571,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9046560789857307107, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1232,6 +1240,10 @@ PrefabInstance:
       propertyPath: resistances.Array.data[2].multiplier
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3239846232288062020, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
     - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -1244,6 +1256,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9046560789857307107, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1807,6 +1823,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 800660398517147085, guid: 457e14a7702c1604da761d963412bea3, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
     - target: {fileID: 1302182580561400000, guid: 457e14a7702c1604da761d963412bea3, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1859,6 +1879,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6700230385919857925, guid: 457e14a7702c1604da761d963412bea3, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     - target: {fileID: 7739306258708212878, guid: 457e14a7702c1604da761d963412bea3, type: 3}
       propertyPath: m_Name
       value: SniperEnemy
@@ -2017,7 +2041,7 @@ PrefabInstance:
     - target: {fileID: 7087905627568165330, guid: d0322112fd68c154e89f1604eedef64a, type: 3}
       propertyPath: m_Camera
       value: 
-      objectReference: {fileID: 707020986}
+      objectReference: {fileID: 1126984348}
     - target: {fileID: 7467469003974190641, guid: d0322112fd68c154e89f1604eedef64a, type: 3}
       propertyPath: hidePoints.Array.size
       value: 3
@@ -3575,10 +3599,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1302182580561400000, guid: 457e14a7702c1604da761d963412bea3, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 800660398517147085, guid: 457e14a7702c1604da761d963412bea3, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
     - target: {fileID: 2996880501758444614, guid: 457e14a7702c1604da761d963412bea3, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1
@@ -3619,21 +3643,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6402566122453135032, guid: 457e14a7702c1604da761d963412bea3, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6402566122453135032, guid: 457e14a7702c1604da761d963412bea3, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
+    - target: {fileID: 6700230385919857925, guid: 457e14a7702c1604da761d963412bea3, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     - target: {fileID: 7739306258708212878, guid: 457e14a7702c1604da761d963412bea3, type: 3}
       propertyPath: m_Name
       value: SniperEnemy (2)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7739306258708212878, guid: 457e14a7702c1604da761d963412bea3, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4049,6 +4065,10 @@ PrefabInstance:
       propertyPath: resistances.Array.data[2].multiplier
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3239846232288062020, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
     - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -4061,6 +4081,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9046560789857307107, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4777,6 +4801,10 @@ PrefabInstance:
       propertyPath: resistances.Array.data[2].multiplier
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3239846232288062020, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
     - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -4789,6 +4817,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9046560789857307107, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5005,22 +5037,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: SimpleEnemy 1
       objectReference: {fileID: 0}
-    - target: {fileID: 2308480925500556943, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7692902431421065652, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 3239846232288062020, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
+    - target: {fileID: 9046560789857307107, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5879,7 +5903,7 @@ PrefabInstance:
     - target: {fileID: 7087905627568165330, guid: d0322112fd68c154e89f1604eedef64a, type: 3}
       propertyPath: m_Camera
       value: 
-      objectReference: {fileID: 707020986}
+      objectReference: {fileID: 1126984348}
     - target: {fileID: 7467469003974190641, guid: d0322112fd68c154e89f1604eedef64a, type: 3}
       propertyPath: hidePoints.Array.size
       value: 3
@@ -6070,6 +6094,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 800660398517147085, guid: 457e14a7702c1604da761d963412bea3, type: 3}
+      propertyPath: _playerCamera
+      value: 
+      objectReference: {fileID: 707020986}
     - target: {fileID: 1302182580561400000, guid: 457e14a7702c1604da761d963412bea3, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -6122,6 +6150,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6700230385919857925, guid: 457e14a7702c1604da761d963412bea3, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1126984348}
     - target: {fileID: 7739306258708212878, guid: 457e14a7702c1604da761d963412bea3, type: 3}
       propertyPath: m_Name
       value: SniperEnemy (1)
@@ -6214,7 +6246,7 @@ PrefabInstance:
     - target: {fileID: 7087905627568165330, guid: d0322112fd68c154e89f1604eedef64a, type: 3}
       propertyPath: m_Camera
       value: 
-      objectReference: {fileID: 707020986}
+      objectReference: {fileID: 1126984348}
     - target: {fileID: 7467469003974190641, guid: d0322112fd68c154e89f1604eedef64a, type: 3}
       propertyPath: hidePoints.Array.size
       value: 3

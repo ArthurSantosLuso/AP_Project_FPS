@@ -294,15 +294,7 @@ public class EnemyAI : PausableMonoBehaviour
 
     private void InvestigateShot(Vector3 origin)
     {
-        Vector3 toShooter = origin - transform.position;
-        toShooter.y = 0f;
-        transform.rotation = Quaternion.LookRotation(toShooter);
-
-        if (!NavMesh.SamplePosition(origin, out NavMeshHit hit, 3f, NavMesh.AllAreas))
-        {
-            Debug.Log("SamplePosition falhou");
-            return;
-        }
+        if (!NavMesh.SamplePosition(origin, out NavMeshHit hit, 3f, NavMesh.AllAreas)) return;
 
         _lastSeenPosition = hit.position;
         EnterSearch();
