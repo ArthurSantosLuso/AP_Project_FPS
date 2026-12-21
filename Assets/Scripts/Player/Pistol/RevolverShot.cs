@@ -204,16 +204,10 @@ public class RevolverShot : Ability, IAmmoReceiver
                 RotateCylinder(-1);
         }
     }
-
     private void AlertNearbyEnemies()
     {
-        Collider[] heardBy = Physics.OverlapSphere(transform.position, 15f, ~0, QueryTriggerInteraction.Ignore);
-        foreach (Collider hit in heardBy)
-        {
-            EnemyAI enemy = hit.GetComponentInParent<EnemyAI>();
-            if (enemy != null)
-                enemy.OnHeardShot(transform.position);
-        }
+        foreach (EnemyAI enemy in FindObjectsByType<EnemyAI>(FindObjectsSortMode.None))
+            enemy.OnHeardShot(transform.position);
     }
 
 }

@@ -2273,6 +2273,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: SimpleEnemy 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2308480925500556943, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2280,6 +2284,26 @@ PrefabInstance:
     - target: {fileID: 5705888016801506280, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7408959006702174930, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: closeRange
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7408959006702174930, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: senseRange
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7408959006702174930, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: patrolRadius
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7408959006702174930, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: detectionRange
+      value: 28
+      objectReference: {fileID: 0}
+    - target: {fileID: 7692902431421065652, guid: 0cf2b9ea52d1ce44897b6aa24b21fd36, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

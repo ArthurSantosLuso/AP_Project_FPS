@@ -137,7 +137,7 @@ public class EnemyAI : PausableMonoBehaviour
 
         _state = EnemyState.Engaged;
         agent.updateRotation = false;
-        _preferredDistance = Random.Range(minPreferredDistance, maxPreferredDistance);
+        _preferredDistance = Mathf.Min(Random.Range(minPreferredDistance, maxPreferredDistance), detectionRange - 2f);
         _lastSeenPosition = _player.position;
         _loseSightTimer = 0f;
 
@@ -272,16 +272,24 @@ public class EnemyAI : PausableMonoBehaviour
 
     public void OnHeardShot(Vector3 origin)
     {
-        float distanceToPlayer = Vector3.Distance(transform.position, _player.position);
+        Debug.Log($"Ouvi tiro | estado: {_state} | distância: {Vector3.Distance(transform.position, origin)} | origem: {origin}");
+        float distance = Vector3.Distance(transform.position, origin);
+        if (distance > hearingRange) return;
 
-        if (distanceToPlayer <= closeRange)
+        if (distance <= closeRange)
         {
             EnterEngaged();
             return;
         }
 
-        if (distanceToPlayer <= hearingRange && _state != EnemyState.Engaged)
-            InvestigateShot(origin);
+        if (_state == EnemyState.Engaged)
+        {
+            _lastSeenPosition = origin;
+            _loseSightTimer = 0f;
+            return;
+        }
+
+        InvestigateShot(origin);
     }
 
     private void InvestigateShot(Vector3 origin)
@@ -290,7 +298,11 @@ public class EnemyAI : PausableMonoBehaviour
         toShooter.y = 0f;
         transform.rotation = Quaternion.LookRotation(toShooter);
 
-        if (!NavMesh.SamplePosition(origin, out NavMeshHit hit, 3f, NavMesh.AllAreas)) return;
+        if (!NavMesh.SamplePosition(origin, out NavMeshHit hit, 3f, NavMesh.AllAreas))
+        {
+            Debug.Log("SamplePosition falhou");
+            return;
+        }
 
         _lastSeenPosition = hit.position;
         EnterSearch();
