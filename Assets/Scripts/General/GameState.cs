@@ -33,4 +33,11 @@ public static class GameState
 
         OnPauseChanged?.Invoke(paused);
     }
+
+    public static void MainMenu()
+    {
+        SetPaused(false);
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
 }

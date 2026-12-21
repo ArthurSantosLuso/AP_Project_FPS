@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Cheats : PausableMonoBehaviour
 {
@@ -47,6 +48,11 @@ public class Cheats : PausableMonoBehaviour
         if (Input.GetKeyDown(forceOpenKey))
         {
             ForceOpen.SetActive(false);
+        }
+
+        if (Input.GetKeyDown(KeyCode.F8))
+        {
+            SceneManager.LoadScene(0);
         }
     }
 }
