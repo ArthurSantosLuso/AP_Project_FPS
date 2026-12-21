@@ -35,6 +35,11 @@ public class LevelManager : MonoBehaviour
     }
     #endregion
 
+    private void Start()
+    {
+        GameState.Initialize(false);
+    }
+
     public void CheckPoint() => hasPassedCheckPoint = true;
 
     public void RestartLevel()
