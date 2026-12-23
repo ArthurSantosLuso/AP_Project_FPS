@@ -208,6 +208,9 @@ public class RevolverShot : Ability, IAmmoReceiver
     {
         foreach (EnemyAI enemy in FindObjectsByType<EnemyAI>(FindObjectsSortMode.None))
             enemy.OnHeardShot(transform.position);
+
+        foreach (SniperAI sniper in FindObjectsByType<SniperAI>(FindObjectsSortMode.None))
+            sniper.OnHeardShot(transform.position);
     }
 
 }

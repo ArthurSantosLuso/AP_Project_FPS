@@ -10,29 +10,44 @@ public class EnemyAI : PausableMonoBehaviour
         Engaged,
         Search
     }
-    
+
+    [Header("References")]
     [SerializeField] private NavMeshAgent agent;
     [SerializeField] private EnemyShooter shooter;
     [SerializeField] private EnemyHealth enemyHealth;
-    [SerializeField] private float attackRange = 10f;
+    [SerializeField] private Animator animator;
+
+    [Header("Movement")]
+    [SerializeField] private float walkSpeed = 2f;
+    [SerializeField] private float runSpeed = 4f;
+    [SerializeField] private float turnSpeed = 8f;
+
+    [Header("Vision")]
     [SerializeField] private float detectionRange = 15f;
     [SerializeField] private float fieldOfView = 90f;
-    [SerializeField] private float minPreferredDistance = 5f;
-    [SerializeField] private float maxPreferredDistance = 9f;
-    [SerializeField] private float loseSightTime = 2f;
+    [SerializeField] private float eyeHeight = 0.5f;
     [SerializeField] private float senseRange = 3f;
-    
+    [SerializeField] private float loseSightTime = 2f;
+
+    [Header("Hearing")]
     [SerializeField] private float hearingRange = 15f;
     [SerializeField] private float closeRange = 5f;
-    [SerializeField] private float investigateDistance = 10f;
 
-    [SerializeField] private float turnSpeed = 8f;
-    [SerializeField] private float eyeHeight = 0.5f;
+    [Header("Combat")]
+    [SerializeField] private float attackRange = 10f;
+    [SerializeField] private float minPreferredDistance = 5f;
+    [SerializeField] private float maxPreferredDistance = 9f;
+
+    [Header("Patrol")]
     [SerializeField] private float patrolRadius = 6f;
     [SerializeField] private float patrolWaitTime = 2f;
 
+    [Header("Dodge")]
     [SerializeField] private float dodgeDuration = 0.4f;
     [SerializeField] private float parryChance = 0.5f;
+
+    [Header("Animation")]
+    [SerializeField] private float animationDamp = 0.1f;
 
     private EnemyState _state = EnemyState.Patrol;
     private Transform _player;
@@ -61,7 +76,7 @@ public class EnemyAI : PausableMonoBehaviour
 
     private void Update()
     {
-        if (animator != null) UpdateAnimator();
+        UpdateAnimator();
 
         if (GameState.IsPaused || _isDodging || !agent.enabled || !agent.isOnNavMesh) return;
 
@@ -92,11 +107,22 @@ public class EnemyAI : PausableMonoBehaviour
 
     private void UpdateEngaged()
     {
-        if (CanSense())
+        if (CanSeePlayer())
         {
             _lastSeenPosition = _player.position;
             _loseSightTimer = 0f;
             UpdateCombat();
+            return;
+        }
+
+        if (Vector3.Distance(transform.position, _player.position) <= senseRange)
+        {
+            _lastSeenPosition = _player.position;
+            _loseSightTimer = 0f;
+            shooter.SetTargetStatus(false);
+            LookAt(_player.position);
+            agent.speed = runSpeed;
+            agent.SetDestination(_player.position);
             return;
         }
 
@@ -152,7 +178,6 @@ public class EnemyAI : PausableMonoBehaviour
         _state = EnemyState.Search;
         agent.updateRotation = true;
         agent.speed = runSpeed;
-        agent.SetDestination(_lastSeenPosition);
 
         if (NavMesh.SamplePosition(_lastSeenPosition, out NavMeshHit hit, 3f, NavMesh.AllAreas))
             _lastSeenPosition = hit.position;
@@ -272,7 +297,7 @@ public class EnemyAI : PausableMonoBehaviour
 
     public void OnHeardShot(Vector3 origin)
     {
-        Debug.Log($"Ouvi tiro | estado: {_state} | distância: {Vector3.Distance(transform.position, origin)} | origem: {origin}");
+
         float distance = Vector3.Distance(transform.position, origin);
         if (distance > hearingRange) return;
 
@@ -327,11 +352,6 @@ public class EnemyAI : PausableMonoBehaviour
         Gizmos.DrawRay(eyePosition, Quaternion.Euler(0f, -fieldOfView / 2f, 0f) * transform.forward * detectionRange);
         Gizmos.DrawRay(eyePosition, Quaternion.Euler(0f, fieldOfView / 2f, 0f) * transform.forward * detectionRange);
     }
-
-    [SerializeField] private Animator animator;
-    [SerializeField] private float walkSpeed = 2f;
-    [SerializeField] private float runSpeed = 4f;
-    [SerializeField] private float animationDamp = 0.1f;
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
 

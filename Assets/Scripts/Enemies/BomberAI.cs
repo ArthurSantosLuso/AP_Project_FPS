@@ -9,18 +9,29 @@ public class BomberAI : PausableMonoBehaviour
         Hide
     }
 
-    [SerializeField] private float fieldOfView = 100f;
+    [Header("Vision")]
     [SerializeField] private float detectionRange = 15f;
+    [SerializeField] private float fieldOfView = 100f;
     [SerializeField] private float eyeHeight = 0.5f;
+
+    [Header("Scan")]
     [SerializeField] private float scanTurnSpeed = 90f;
     [SerializeField] private float obstacleDistance = 2f;
+
+    [Header("Chase")]
     [SerializeField] private float chaseSpeed = 7f;
     [SerializeField] private float lifeTime = 6f;
+    [SerializeField] private float chestHeight = 1f;
+
+    [Header("Explosion")]
     [SerializeField] private float explodeDistance = 1f;
     [SerializeField] private float explosionDamage = 20f;
-    [SerializeField] private float chestHeight = 1f;
+
+    [Header("Hide")]
     [SerializeField] private Transform[] hidePoints;
     [SerializeField] private float arriveDistance = 0.3f;
+
+    [Header("Audio")]
     [SerializeField] private AudioClip chaseLoopAudio;
 
 
@@ -89,7 +100,7 @@ public class BomberAI : PausableMonoBehaviour
         {
             Destroy(gameObject);
             return;
-            //Debug.Log("Destruiu por tempo");
+            
         }
 
         Vector3 targetPoint = _player.position + Vector3.up * chestHeight;
@@ -100,13 +111,11 @@ public class BomberAI : PausableMonoBehaviour
             _player.GetComponent<IDamageable>().Damage(explosionDamage);
             Destroy(gameObject);
             return;
-            //Debug.Log($"Destruiu por contacto | distância: {toTarget.magnitude}");
         }
 
         Vector3 direction = toTarget.normalized;
         transform.position += direction * chaseSpeed * Time.deltaTime;
         transform.forward = direction;
-    
     }
 
     private void EnterHide()
