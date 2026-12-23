@@ -27121,10 +27121,13 @@ MonoBehaviour:
   shooter: {fileID: 1167206754039510620}
   detectionRange: 40
   fieldOfView: 60
-  eyeHeight: 0
+  eyeHeight: 2.13
   targetHeight: 0
-  turnSpeed: 4
+  watchTime: 3
   hearingRange: 30
+  turnSpeed: 4
+  scanAngle: 45
+  scanSpeed: 0.5
 --- !u!114 &1167206754039510620
 MonoBehaviour:
   m_ObjectHideFlags: 0
