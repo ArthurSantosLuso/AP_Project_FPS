@@ -4,7 +4,7 @@ using UnityEngine;
 public class SpinningObj : EnviromentalInteraction
 {
     [SerializeField] 
-    private Vector3 stoppingRotation;
+    private float stoppingRotation;
 
     private LocalRotator _localRotator;
 
@@ -15,6 +15,6 @@ public class SpinningObj : EnviromentalInteraction
 
     protected override void Interact(Character entity = null)
     {
-        _localRotator.ForceRotation();
+        _localRotator.ForceRotation(stoppingRotation);
     }
 }
