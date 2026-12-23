@@ -5,6 +5,7 @@ public class DamageEffect : BulletEffect
 {
     public override void Apply(in BulletHitContext ctx)
     {
-        BulletDamage.TryDamage(ctx.Hit.collider, ctx.Damage, ctx.Bullet);
+        IHittable target = ctx.Hit.collider.GetComponent<IHittable>();
+        target?.OnBulletHit(ctx);
     }
 }
