@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using UnityEngine;
 
 /// <summary>
@@ -25,6 +26,12 @@ public class SpinningObj : EnviromentalInteraction
     [SerializeField, Min(0f)] private float rotationBrake = 45f;
     [Tooltip("Units over which translation slows down. 0 = sudden freeze.")]
     [SerializeField, Min(0f)] private float moveBrake = 0.5f;
+
+    [Header("Timing")]
+    [SerializeField] private bool isStopPermanent = true;
+    [SerializeField, Min(0.5f)] private float stopTime = 3f;
+
+    private float _stopTimer;
 
     private readonly Track[] _rotationTracks = { new Track(), new Track(), new Track() };
     private readonly Track[] _moveTracks = { new Track(), new Track(), new Track() };
@@ -62,6 +69,21 @@ public class SpinningObj : EnviromentalInteraction
 
         transform.localRotation = _startLocalRotation * Quaternion.Euler(angles);
         transform.localPosition = _startLocalPosition + offset;
+
+        UpdateStopTimer();
+    }
+
+    private void UpdateStopTimer()
+    {
+        if (!_stopRequested || isStopPermanent) return;
+        
+        for (int i = 0; i < 3; i++)
+        {
+            if (_rotationTracks[i].IsStopping || _moveTracks[i].IsStopping) return;
+        }
+
+        _stopTimer += Time.deltaTime;
+        if (_stopTimer >= stopTime) Resume();
     }
 
     protected override void Interact(Character entity = null) => Stop(stopRotation, stopPosition);
@@ -73,6 +95,7 @@ public class SpinningObj : EnviromentalInteraction
     {
         if (_stopRequested) return; // Extra shots don't restart the braking.
         _stopRequested = true;
+        _stopTimer = 0f;
 
         for (int i = 0; i < 3; i++)
         {

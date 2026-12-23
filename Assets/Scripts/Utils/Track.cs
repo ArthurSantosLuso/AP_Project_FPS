@@ -6,6 +6,7 @@ using UnityEngine;
 public class Track
 {
     public float Phase { get; private set; }
+    public bool IsStopping => _stopping;
 
     private float _target;
     private float _remaining;
