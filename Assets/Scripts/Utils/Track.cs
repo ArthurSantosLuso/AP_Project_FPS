@@ -33,6 +33,12 @@ public class Track
         _stopping = true;
     }
 
+    public void InstantStop()
+    {
+        _stopping = false;
+        _stopped = true;
+    }
+
     public void Resume()
     {
         _stopping = false;

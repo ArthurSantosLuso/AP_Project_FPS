@@ -19,6 +19,8 @@ public class SpinningObj : EnviromentalInteraction
 
     [Header("Stop Values (relative to the start)")]
     [SerializeField] private Vector3 stopRotation;
+    [Tooltip("Stops where the object is when shot, ignoring Stop Position")]
+    [SerializeField] private bool stopAtShotPosition = true;
     [SerializeField] private Vector3 stopPosition;
 
     [Header("Braking")]
@@ -86,12 +88,16 @@ public class SpinningObj : EnviromentalInteraction
         if (_stopTimer >= stopTime) Resume();
     }
 
-    protected override void Interact(Character entity = null) => Stop(stopRotation, stopPosition);
+    protected override void Interact(Character entity = null)
+    {
+        Stop(stopRotation, stopAtShotPosition ? null : stopPosition);
+    }
 
     /// <summary>
     /// Stops every moving axis at the given X, Y, Z values.
+    /// A null position stops the translation where it is right now.
     /// </summary>
-    public void Stop(Vector3 rotation, Vector3 position)
+    public void Stop(Vector3 rotation, Vector3? position)
     {
         if (_stopRequested) return; // Extra shots don't restart the braking.
         _stopRequested = true;
@@ -105,8 +111,13 @@ public class SpinningObj : EnviromentalInteraction
             float distance = Mathf.Abs(moveDistance[i]);
             if (distance <= 0f) continue;
 
-            // A point is passed twice per cycle: going out and coming back.
-            float point = Mathf.Clamp(position[i] * Mathf.Sign(moveDistance[i]), 0f, distance);
+            if (!position.HasValue)
+            {
+                _moveTracks[i].InstantStop();
+                continue;
+            }
+
+            float point = Mathf.Clamp(position.Value[i] * Mathf.Sign(moveDistance[i]), 0f, distance);
             _moveTracks[i].Stop(moveSpeed[i], distance * 2f, moveBrake, point, distance * 2f - point);
         }
     }
