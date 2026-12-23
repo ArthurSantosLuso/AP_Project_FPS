@@ -15,6 +15,7 @@ public class Cheats : PausableMonoBehaviour
     [Header("Level Cheat")]
     [SerializeField] private KeyCode forceOpenKey;
     [SerializeField] private GameObject ForceOpen;
+    [SerializeField] private GameObject hush;
 
     private PlayerHealth _health;
     private RevolverShot _revolver;
@@ -53,6 +54,11 @@ public class Cheats : PausableMonoBehaviour
         if (Input.GetKeyDown(KeyCode.F8))
         {
             SceneManager.LoadScene(0);
+        }
+
+        if (Input.GetKeyDown(KeyCode.F10))
+        {
+            hush.SetActive(!hush.activeSelf);
         }
     }
 }
