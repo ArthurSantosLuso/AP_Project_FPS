@@ -2,29 +2,30 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Put this on the ability root. Chains burst out of nearby geometry toward the centre.
 public class ChainStorm : MonoBehaviour
 {
     [Header("Area")]
     [SerializeField] private float radius = 10f;
-    [SerializeField] private float centerHeight = 2f;   // where the chains meet, above this object
-    [SerializeField] private LayerMask geometry;        // ground and buildings ONLY
-    [SerializeField] private int randomRays = 25;       // any direction
-    [SerializeField] private int floorChains = 10;      // always aimed at the floor
+    [SerializeField] private float centerHeight = 2f;   // Central point where the chains are going to point at
+    [SerializeField] private LayerMask geometry;        // Layer of allowed geometry (Building, ground, ...)
+    [SerializeField] private int randomRays = 25;
+    [SerializeField] private int floorChains = 10;      // Always aimed at the floor
+    [SerializeField] private float coreRadius = 1.5f;   // Chains end around the centre, not all on one point
 
     [Header("Chain")]
-    [SerializeField] private GameObject chainPrefab;    // one straight segment
-    [SerializeField] private Vector3 modelAxis = Vector3.up; // axis along the model's length
+    [SerializeField] private GameObject chainPrefab;
+    [SerializeField] private Vector3 modelAxis = Vector3.up;
     [SerializeField] private float segmentLength = 1f;
     [SerializeField] private float duration = 0.35f;
     [SerializeField] private float maxDelay = 0.5f;
 
-    [Header("Particles (children of this object)")]
+    [Header("Particles")]
     [SerializeField] private ParticleSystem rockBurst;
     [SerializeField] private int rocksPerChain = 10;
     [SerializeField] private ParticleSystem dust;
     [SerializeField] private int dustPerChain = 8;
 
+    // This in-line private class stores Chain info, its a helper for the effect
     private class Chain
     {
         public GameObject root;
@@ -34,7 +35,7 @@ public class ChainStorm : MonoBehaviour
         public bool burst;
     }
 
-    private readonly List<Chain> chains = new List<Chain>();
+    private readonly List<Chain> _chains = new List<Chain>();
 
     private Vector3 Center => transform.position + Vector3.up * centerHeight;
 
@@ -42,13 +43,14 @@ public class ChainStorm : MonoBehaviour
 
     private void OnDisable()
     {
-        foreach (Chain chain in chains) Destroy(chain.root);
-        chains.Clear();
+        foreach (Chain chain in _chains) Destroy(chain.root);
+        _chains.Clear();
     }
 
     private IEnumerator Erupt()
     {
-        yield return null; // lets whoever spawned the ability position it first
+        // Wait the ability spawner position it first
+        yield return null;
 
         CastChains();
 
@@ -56,15 +58,25 @@ public class ChainStorm : MonoBehaviour
         while (time < maxDelay + duration)
         {
             time += Time.deltaTime;
-            foreach (Chain chain in chains) Animate(chain, time);
+            foreach (Chain chain in _chains) Animate(chain, time);
             yield return null;
         }
     }
 
     private void CastChains()
     {
+        // Spread the rays evenly around the centre, with a random start
+        float startAngle = Random.Range(0f, 360f);
+
         for (int i = 0; i < randomRays; i++)
-            TryAddChain(Random.onUnitSphere);
+        {
+            float angle = (startAngle + i * 137.5f + Random.Range(-15f, 15f)) * Mathf.Deg2Rad;
+            float y = Random.Range(-0.6f, 0.8f); // -1 is straight down, 1 is straight up
+            float flat = Mathf.Sqrt(1f - y * y);
+
+            var direction = new Vector3(Mathf.Cos(angle) * flat, y, Mathf.Sin(angle) * flat);
+            TryAddChain(CorePoint(), direction);
+        }
 
         // Find the floor, then aim at random spots on it that are inside the range
         if (!Physics.Raycast(Center, Vector3.down, out RaycastHit floor, radius,
@@ -75,15 +87,27 @@ public class ChainStorm : MonoBehaviour
 
         for (int i = 0; i < floorChains; i++)
         {
-            Vector2 spot = Random.insideUnitCircle * floorRadius;
-            Vector3 target = floor.point + new Vector3(spot.x, 0f, spot.y);
-            TryAddChain((target - Center).normalized);
+            // One chain per slice of the circle, so they can't bunch up on one side
+            float angle = (startAngle + (i + Random.value) * 360f / floorChains) * Mathf.Deg2Rad;
+            float distance = floorRadius * Random.Range(0.3f, 1f);
+            Vector3 target = floor.point + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * distance;
+
+            Vector3 origin = CorePoint();
+            TryAddChain(origin, (target - origin).normalized);
         }
     }
 
-    private void TryAddChain(Vector3 direction)
+    // A random point around the centre, kept above the centre's lower half
+    private Vector3 CorePoint()
     {
-        if (!Physics.Raycast(Center, direction, out RaycastHit hit, radius,
+        Vector3 offset = Random.insideUnitSphere * coreRadius;
+        offset.y = Mathf.Max(offset.y, -centerHeight * 0.5f);
+        return Center + offset;
+    }
+
+    private void TryAddChain(Vector3 origin, Vector3 direction)
+    {
+        if (!Physics.Raycast(origin, direction, out RaycastHit hit, radius,
                 geometry, QueryTriggerInteraction.Ignore))
             return;
 
@@ -100,8 +124,7 @@ public class ChainStorm : MonoBehaviour
         chain.root.transform.SetPositionAndRotation(hit.point, Quaternion.LookRotation(-direction));
         chain.root.transform.SetParent(transform, true);
 
-        Quaternion alignment = Quaternion.FromToRotation(modelAxis, Vector3.forward)
-                               * chainPrefab.transform.rotation;
+        Quaternion alignment = Quaternion.FromToRotation(modelAxis, Vector3.forward) * chainPrefab.transform.rotation;
 
         int count = Mathf.CeilToInt(hit.distance / segmentLength);
         for (int i = 0; i < count; i++)
@@ -112,7 +135,7 @@ public class ChainStorm : MonoBehaviour
             chain.segments.Add(segment);
         }
 
-        chains.Add(chain);
+        _chains.Add(chain);
     }
 
     private void Animate(Chain chain, float time)
