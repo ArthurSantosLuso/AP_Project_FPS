@@ -5333,25 +5333,24 @@ MonoBehaviour:
   agent: {fileID: 3806161016467521152}
   shooter: {fileID: 7234986887145042727}
   enemyHealth: {fileID: 3106469811415490294}
-  attackRange: 40
+  animator: {fileID: 4308445550579940013}
+  walkSpeed: 2
+  runSpeed: 4
+  turnSpeed: 8
   detectionRange: 40
   fieldOfView: 90
+  eyeHeight: 0.8
+  senseRange: 7
+  loseSightTime: 5
+  hearingRange: 30
+  closeRange: 15
+  attackRange: 40
   minPreferredDistance: 10
   maxPreferredDistance: 35
-  loseSightTime: 5
-  senseRange: 7
-  hearingRange: 30
-  closeRange: 12.5
-  investigateDistance: 10
-  turnSpeed: 8
-  eyeHeight: 0.8
   patrolRadius: 15
   patrolWaitTime: 2
   dodgeDuration: 0.4
   parryChance: 0.2
-  animator: {fileID: 4308445550579940013}
-  walkSpeed: 2
-  runSpeed: 4
   animationDamp: 0.1
 --- !u!114 &7234986887145042727
 MonoBehaviour:

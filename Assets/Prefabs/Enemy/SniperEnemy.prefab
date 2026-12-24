@@ -27121,11 +27121,11 @@ MonoBehaviour:
   shooter: {fileID: 1167206754039510620}
   detectionRange: 40
   fieldOfView: 60
-  eyeHeight: 2.13
+  eyeHeight: 0.5
   targetHeight: 0
   watchTime: 3
   hearingRange: 30
-  turnSpeed: 4
+  turnSpeed: 3
   scanAngle: 45
   scanSpeed: 0.5
 --- !u!114 &1167206754039510620
@@ -27144,7 +27144,7 @@ MonoBehaviour:
   shotPoint: {fileID: 3081034822610706058}
   minFireInterval: 2
   maxFireInterval: 2
-  fireRate: 0.5
+  fireRate: 1
   effect: {fileID: 1748013707151425972}
   shotAudio: {fileID: 8300000, guid: 9e27931b8feaca84abf44cb8bb279453, type: 3}
   animator: {fileID: 0}
