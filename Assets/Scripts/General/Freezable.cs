@@ -1,7 +1,5 @@
 using UnityEngine;
-using System.Collections;
 using UnityEngine.AI;
-using TMPro.EditorUtilities;
 
 public class Freezable : MonoBehaviour, IFreezable
 {
