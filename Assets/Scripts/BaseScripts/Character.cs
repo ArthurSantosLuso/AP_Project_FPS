@@ -88,6 +88,13 @@ public bool ChangeToNextWeapon()
         currentAbilities[abilityIdx]?.Perform();
     }
 
+    // Stop holding an ability
+    public void CancelAbility(int abilityIdx)
+    {
+        if (abilityIdx < currentAbilities.Count)
+            currentAbilities[abilityIdx]?.Cancel();
+    }
+
     public void PlayAnimation(string triggerName)
     {
         animator.SetTrigger(triggerName);
