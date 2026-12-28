@@ -39,37 +39,13 @@ public class PlayerInput : MonoBehaviour
         }
     }
 
-    public void TriggerAbilityZero(InputAction.CallbackContext context)
-    {
-        if (!VerifyIfPlayerCanAct()) return;
+    public void TriggerAbilityZero(InputAction.CallbackContext context) => HandleAbility(context, 0);
 
-        if (context.phase == InputActionPhase.Performed)
-        {
-            _character.UseAbility(0);
-        }
-    }
+    public void TriggerAbilityOne(InputAction.CallbackContext context) => HandleAbility(context, 1);
 
-    public void TriggerAbilityOne(InputAction.CallbackContext context)
-    {
-        if (!VerifyIfPlayerCanAct()) return;
+    public void TriggerAbilityTwo(InputAction.CallbackContext context) => HandleAbility(context, 2);
 
-        if (context.phase == InputActionPhase.Performed)
-        {
-            _character.UseAbility(1);
-        }
-    }
-
-    public void TriggerAbilityTwo(InputAction.CallbackContext context)
-    {
-        if (!VerifyIfPlayerCanAct()) return;
-
-        if (context.phase == InputActionPhase.Performed)
-        {
-            _character.UseAbility(2);
-        }
-    }
-
-    private void HandleAbility(InputAction.CallbackContext context, int index)
+    public void HandleAbility(InputAction.CallbackContext context, int index)
     {
         if (context.phase == InputActionPhase.Canceled)
         {

@@ -27,6 +27,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Ability",
+                    "type": "Button",
+                    "id": "570d9b30-86d7-4e21-a6e5-97bcd7ff471e",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Parry",
                     "type": "Button",
                     "id": "14eaef6c-b3a1-4fbe-bafd-1e9df16a9a81",
@@ -373,17 +383,6 @@
                 },
                 {
                     "name": "",
-                    "id": "69cdb20b-77fe-480c-9cbe-96fa5b931bc0",
-                    "path": "<Mouse>/rightButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": ";Keyboard&Mouse",
-                    "action": "Aim",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "7d3cf1d9-374a-45f1-9c38-f443502fc556",
                     "path": "<Keyboard>/q",
                     "interactions": "",
@@ -423,6 +422,28 @@
                     "processors": "",
                     "groups": "",
                     "action": "WeaponWheel",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "44e733f7-cb8a-4aed-9f1c-3567b59af946",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Ability",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8340589c-a65f-4dc1-a729-b03861c167ba",
+                    "path": "",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Aim",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
