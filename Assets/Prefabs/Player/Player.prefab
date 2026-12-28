@@ -18056,6 +18056,7 @@ GameObject:
   - component: {fileID: 2357976757906568526}
   - component: {fileID: 3164366224926436796}
   - component: {fileID: 6209781880192135956}
+  - component: {fileID: 2434261859144009592}
   m_Layer: 8
   m_Name: revolver
   m_TagString: Untagged
@@ -18100,6 +18101,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   abilities:
   - {fileID: 2357976757906568526}
+  - {fileID: 2434261859144009592}
   - {fileID: 5356693719774360497}
   - {fileID: 607191908169516452}
 --- !u!114 &2357976757906568526
@@ -18192,6 +18194,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ac991584e777e74c9edd1c664d0aed9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IgnoreSlowMotion
+--- !u!114 &2434261859144009592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7215790671044016958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 679efde92aa73504dab715cbb11a691c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BulletAbilityCaster
+  actionAudio: {fileID: 8300000, guid: f7f72b84062a8ed4a9f60d242cd43b08, type: 3}
+  actionFailedAudio: {fileID: 8300000, guid: 9d400d047a0c02b4ead7e47f2ecb26c8, type: 3}
+  shakeIntensity: 0.5
+  shakeDuration: 0.2
+  shakeDelay: 0.2
+  onHitTimeScale: 0.02
+  onHitTimeScaleDuration: 0.05
+  revolver: {fileID: 2357976757906568526}
 --- !u!1 &7325883827824632314
 GameObject:
   m_ObjectHideFlags: 0
@@ -23546,7 +23568,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8939479719961633922}
         m_TargetAssemblyTypeName: PlayerInput, Assembly-CSharp
-        m_MethodName: TriggerAbilityOne
+        m_MethodName: TriggerAbilityTwo
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -23594,8 +23616,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 8939479719961633922}
         m_TargetAssemblyTypeName: PlayerInput, Assembly-CSharp
-        m_MethodName: TriggerAbilityTwo
-        m_Mode: 0
+        m_MethodName: 
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -23626,6 +23648,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 02bdcdce-a1f6-442e-8f5b-bee7cb865483
     m_ActionName: 'Player/WeaponWheel[/Keyboard/alt]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8939479719961633922}
+        m_TargetAssemblyTypeName: PlayerInput, Assembly-CSharp
+        m_MethodName: TriggerAbilityOne
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 570d9b30-86d7-4e21-a6e5-97bcd7ff471e
+    m_ActionName: Player/Ability
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: 
@@ -23765,6 +23803,7 @@ MonoBehaviour:
   iceBullet: {fileID: 11400000, guid: 1b72f7c99735c56438935e1c03c89f9a, type: 2}
   forceOpenKey: 286
   ForceOpen: {fileID: 0}
+  hush: {fileID: 0}
 --- !u!1 &8344768065072925334
 GameObject:
   m_ObjectHideFlags: 0

@@ -69,6 +69,8 @@ public abstract class Ability : MonoBehaviour
     public abstract void Perform();
     protected abstract bool CanAttack();
 
+    public virtual void Cancel() { }
+
     public virtual void EnableHitbox() { }
     public virtual void DisableHitbox() { }
 

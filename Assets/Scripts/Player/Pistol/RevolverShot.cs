@@ -124,9 +124,24 @@ public class RevolverShot : Ability, IAmmoReceiver
     protected override bool CanAttack()
     {
         if (GetBulletAt(0) == null) return false;
+        // No shooting while holding an ability
+        if (owner.CharacterState == Character.State.UsingAbility) return false;
         // Player cannot shot if has no ammo or the time for next shot is not full yet
         if (Time.unscaledTime < _nextFireTime || GetAmmoAt(0) < 1) return false;
         else return true; 
+    }
+
+    public void ConsumeAmmo(int amount)
+    {
+        BulletData data = GetBulletAt(0);
+        if (data == null || amount <= 0) return;
+
+        _ammo[data] = (int)MathF.Max(0, _ammo[data] - amount);
+
+        if (_ammo[data] == 0)
+            SelectNextBulletWithAmmo();
+
+        OnCylinderChanged?.Invoke();
     }
 
     public void AddAmmo(BulletData type, int amount = 1)
@@ -212,5 +227,4 @@ public class RevolverShot : Ability, IAmmoReceiver
         foreach (SniperAI sniper in FindObjectsByType<SniperAI>(FindObjectsSortMode.None))
             sniper.OnHeardShot(transform.position);
     }
-
 }

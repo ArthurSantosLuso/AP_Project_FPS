@@ -13,4 +13,5 @@ public class BulletData : ScriptableObject
     public LayerMask hitMask = 0;
     public GameObject hitEffectPrefab;
     public BulletEffect[] onHitEffects; // Empty = regular bullet
+    public BulletAbility ability;       // Empty = no ability
 }
