@@ -6,12 +6,10 @@ public class EnemyShooter : PausableMonoBehaviour
     [SerializeField] private Transform shotPoint;
     [SerializeField] private float minFireInterval = 3f;
     [SerializeField] private float maxFireInterval = 3f;
-    [SerializeField] private float fireRate = 0.5f;
     [SerializeField] private GameObject effect;
     [SerializeField] private AudioClip shotAudio;
     [SerializeField] private Animator animator;
 
-    private float _nextFireTime;
     private float _fireInterval;
     private Transform _target;
 
@@ -31,6 +29,7 @@ public class EnemyShooter : PausableMonoBehaviour
         if (!isInRange)
         {
             _timer = 0f;
+            _canShot = false;
             effect.SetActive(false);
         }
     }
