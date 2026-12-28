@@ -69,6 +69,20 @@ public class PlayerInput : MonoBehaviour
         }
     }
 
+    private void HandleAbility(InputAction.CallbackContext context, int index)
+    {
+        if (context.phase == InputActionPhase.Canceled)
+        {
+            _character.CancelAbility(index);
+            return;
+        }
+
+        if (!VerifyIfPlayerCanAct()) return;
+
+        if (context.phase == InputActionPhase.Performed)
+            _character.UseAbility(index);
+    }
+
     public void OnMove(InputAction.CallbackContext context)
     {
         if (!VerifyIfPlayerCanAct()) return;
