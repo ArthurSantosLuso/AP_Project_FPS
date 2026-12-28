@@ -8,12 +8,12 @@ public abstract class BulletAbility : ScriptableObject
     [Min(0f)] public int ammoCost = 1;
     public List<AbilityRequirement> requirements = new();
 
-    public bool CanActivate(AbilityContext context)
+    public bool CanActivate(AbilityContext ctx)
     {
-        if (context.Revolver.GetAmmo(context.Bullet) < ammoCost) return false;
+        if (ctx.Revolver.GetAmmo(ctx.Bullet) < ammoCost) return false;
 
         foreach (AbilityRequirement requirement in requirements) 
-            if (requirement != null && !requirement.IsMet(context)) return false;
+            if (requirement != null && !requirement.IsMet(ctx)) return false;
 
         return true;
     }
