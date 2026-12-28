@@ -73,26 +73,39 @@ public class RevolverShot : Ability, IAmmoReceiver
         return dir.sqrMagnitude > 0.001f ? Quaternion.LookRotation(dir) : shotPoint.rotation;
     }
 
+    private void Launch(BulletData data)
+    {
+        shootVFX.TriggerVFX();
+
+        // Instantiate and store bullet game object
+        GameObject go = Instantiate(data.bulletPrefab);
+        // Setup the bullet
+        go.GetComponent<Bullet>().SetupBullet(data, shotPoint.position, GetShotRotation(), gameObject);
+    }
+
     /// <summary>
     /// Instantiate and setup the bullet.
     /// </summary>
     private void SpawnBullet()
     {
-        // Call the method to trigger VFX
-        shootVFX.TriggerVFX();
         // Get the bullet data
         BulletData bulletData = _slots[0];
         // the slot stays in the cylinder even at 0
         _ammo[bulletData]--;
-        // Instantiate and store bullet game object
-        GameObject go = Instantiate(bulletData.bulletPrefab);
-        // Setup the bullet
-        go.GetComponent<Bullet>().SetupBullet(bulletData, shotPoint.position, GetShotRotation(), gameObject);
+        
+        Launch(bulletData);
 
         if (_ammo[bulletData] <= 0)
             SelectNextBulletWithAmmo();
 
         OnCylinderChanged?.Invoke();
+    }
+
+    public void FireProjectile(BulletData projectile)
+    {
+        Launch(projectile);
+        AlertNearbyEnemies();
+        SlowMotion.Instance.End();
     }
 
     public override void Perform()

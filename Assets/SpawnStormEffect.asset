@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a4f8eff418798f439f09b903268e628, type: 3}
+  m_Name: SpawnStormEffect
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnStormEffect
+  stormPrefab: {fileID: 5843466091642858088, guid: e76563bbd5537ab448c7e8544d8392e9, type: 3}
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 128
+  surfaceOffset: 0
+  maxDrop: 0
