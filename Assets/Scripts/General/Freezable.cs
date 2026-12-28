@@ -1,17 +1,15 @@
 using UnityEngine;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine.AI;
-using UnityEngine.UIElements;
+using TMPro.EditorUtilities;
 
 public class Freezable : MonoBehaviour, IFreezable
 {
-    [SerializeField] float unfreezeGraceTime = 0.1f;
+    [SerializeField] private float unfreezeGraceTime = 0.1f;
     [SerializeField] private Animator entityAnimator;
     [SerializeField] private GameObject frozenVFX;
     [SerializeField] private NavMeshAgent agent;
 
-    private GameObject _currentFrozenVFXGameObject;
 
     /// <summary>
     /// Get if entity is frozen or not
@@ -19,15 +17,16 @@ public class Freezable : MonoBehaviour, IFreezable
     public bool IsFrozen { get; private set; }
 
     private IDamageNotifier _notifier;
-    private Coroutine _routine;
+    private GameObject _currentVFX;
+    private float _timeLeft;
     private float _frozenAt;
 
     private void Awake()
     {
         _notifier = GetComponentInParent<IDamageNotifier>();
-        agent = GetComponentInParent<NavMeshAgent>();
+        if (agent == null) agent = GetComponentInParent<NavMeshAgent>();
     }
-    
+
     private void OnEnable()
     {
         if (_notifier != null) _notifier.Damaged += OnDamaged;
@@ -37,42 +36,35 @@ public class Freezable : MonoBehaviour, IFreezable
     {
         if (_notifier != null) _notifier.Damaged -= OnDamaged;
 
-        if (_routine != null)
-        {
-            StopCoroutine(_routine);
-            _routine = null;
-        }
+        if (!IsFrozen) return;
 
-        if (IsFrozen)
-        {
-            // Object is being disabled/destroyed, skip agent logic, just reset state
-            IsFrozen = false;
-            if (entityAnimator != null) entityAnimator.speed = 1f;
-            if (_currentFrozenVFXGameObject != null) Destroy(_currentFrozenVFXGameObject);
-            _currentFrozenVFXGameObject = null;
-        }
+        // Object is being disabled/destroyed, skip agent logic, just reset state
+        IsFrozen = false;
+        _timeLeft = 0f;
+        if (entityAnimator != null) entityAnimator.speed = 1f;
+        DestroyVFX();
+    }
+
+    private void Update()
+    {
+        if (!IsFrozen || GameState.IsPaused) return;
+
+        _timeLeft -= Time.deltaTime;
+        if (_timeLeft <= 0f) Unfreeze();
     }
 
     public void Freeze(float duration)
     {
-        // If already frozen, stop it to freeze again
-        if (_routine != null) StopCoroutine(_routine);
-        // Store the freezing time
         _frozenAt = Time.time;
-        // Start the freezing coroutine
-        _routine = StartCoroutine(FreezeRoutine(duration));
+
+        // Already frozen, extend duration
+        _timeLeft = IsFrozen ? Mathf.Max(_timeLeft, duration) : duration;
+        if (!IsFrozen) SetFrozen(true);
     }
 
     public void Unfreeze()
     {
-        // If not frozen, do nothing
-        if (!IsFrozen) return;
-        // If on frozen routine, stop it
-        if (_routine != null) StopCoroutine(_routine);
-        // Free the routine
-        _routine = null;
-        // Call method to handle unfreezing logic
-        SetFrozen(false);
+        if (IsFrozen) SetFrozen(false);
     }
 
     public void OnDamaged(float amount)
@@ -82,38 +74,33 @@ public class Freezable : MonoBehaviour, IFreezable
         Unfreeze();
     }
 
-    private IEnumerator FreezeRoutine(float duration)
-    {
-        SetFrozen(true);
-        yield return new WaitForSeconds(duration);
-        _routine = null;
-        SetFrozen(false);
-    }
-
     void SetFrozen(bool frozen)
     {
         IsFrozen = frozen;
-        if (frozen)
+
+        AgentStopper.SetAgentEnabled(agent, !frozen);
+        if (entityAnimator != null) entityAnimator.speed = frozen ? 0f : 1f;
+
+        foreach (PausableMonoBehaviour pausable in GetComponents<PausableMonoBehaviour>())
         {
-
-            AgentStopper.SetAgentEnabled(agent, false);
-
-            if (entityAnimator != null) entityAnimator.speed = 0f;
-            foreach (PausableMonoBehaviour pausable in GetComponents<PausableMonoBehaviour>())
-                pausable.Pause();
-
-            _currentFrozenVFXGameObject = Instantiate(frozenVFX, transform.position, transform.rotation, transform);
+            if (frozen) pausable.Pause();
+            else pausable.UnPause();
         }
-        else
+        
+        if (!frozen)
         {
-            AgentStopper.SetAgentEnabled(agent, true);
-
-            if (entityAnimator != null) entityAnimator.speed = 1f;
-            foreach (PausableMonoBehaviour pausable in GetComponents<PausableMonoBehaviour>())
-                pausable.UnPause();
-
-            if (_currentFrozenVFXGameObject != null) Destroy(_currentFrozenVFXGameObject);
-            _currentFrozenVFXGameObject = null;
+            _timeLeft = 0f;
+            DestroyVFX();
         }
+        else if (frozenVFX != null)
+        {
+            _currentVFX = Instantiate(frozenVFX, transform.position, transform.rotation, transform);
+        }
+    }
+
+    private void DestroyVFX()
+    {
+        if (_currentVFX != null) Destroy(_currentVFX);
+        _currentVFX = null;
     }
 }
