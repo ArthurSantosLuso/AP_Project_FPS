@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class EnviromentalInteraction : Interactable, IHittable
+public abstract class EnvironmentalInteraction : Interactable, IHittable
 {
     [SerializeField]
     protected BulletData interactionBullet;

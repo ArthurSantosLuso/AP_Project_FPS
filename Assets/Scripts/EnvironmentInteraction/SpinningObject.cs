@@ -5,7 +5,7 @@ using UnityEngine;
 /// Spins and/or moves back and forth on any axis. When shot, each axis keeps
 /// going the same way until it reaches its stop value, then freezes permanently or for X seconds.
 /// </summary>
-public class SpinningObj : EnviromentalInteraction
+public class SpinningObject : EnvironmentalInteraction
 {
     [Header("Rotation")]
     [Tooltip("Degrees per second on each axis. 0 = that axis doesn't rotate.")]
