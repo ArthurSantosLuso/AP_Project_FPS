@@ -8,7 +8,7 @@ public abstract class BulletAbility : ScriptableObject
     [Min(0f)] public int ammoCost = 1;
     public List<AbilityRequirement> requirements = new();
 
-    public bool CanActivate(AbilityContext ctx)
+    public virtual bool CanActivate(AbilityContext ctx)
     {
         if (ctx.Revolver.GetAmmo(ctx.Bullet) < ammoCost) return false;
 

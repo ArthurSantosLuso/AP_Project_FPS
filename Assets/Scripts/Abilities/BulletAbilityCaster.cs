@@ -37,6 +37,8 @@ public class BulletAbilityCaster : Ability
 
     public override void Cancel()
     {
+        revolver.StopBurst();
+
         if (!IsCharging) return;
 
         _bullet = null;

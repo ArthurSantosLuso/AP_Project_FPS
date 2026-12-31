@@ -1,6 +1,7 @@
-using UnityEngine;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class RevolverShot : Ability, IAmmoReceiver
 {
@@ -31,6 +32,7 @@ public class RevolverShot : Ability, IAmmoReceiver
     public Transform AbsorbPoint => absorbPoint != null ? absorbPoint : transform;
 
     private float                       _nextFireTime;
+    private Coroutine                   _burst;
     private List<BulletData>            _slots = new List<BulletData>();
     private Dictionary<BulletData, int> _ammo = new Dictionary<BulletData, int>();
 
@@ -90,7 +92,7 @@ public class RevolverShot : Ability, IAmmoReceiver
     {
         // Get the bullet data
         BulletData bulletData = _slots[0];
-        // the slot stays in the cylinder even at 0
+        // The slot stays in the cylinder even at 0
         _ammo[bulletData]--;
         
         Launch(bulletData);
@@ -107,6 +109,67 @@ public class RevolverShot : Ability, IAmmoReceiver
         AlertNearbyEnemies();
         SlowMotion.Instance.End();
     }
+
+    /// <summary>
+    /// Fires every round of this bullet type, one after another.
+    /// </summary>
+    public void StartBurst(BulletData data, float shotsPerSecond)
+    {
+        if (_burst != null || GetAmmo(data) <= 0) return;
+
+        // Blocks shooting, weapon swap and other abilities
+        owner.ChangeState(Character.State.UsingAbility);
+        _burst = StartCoroutine(BurstRoutine(data, 1f / shotsPerSecond));
+    }
+
+    private IEnumerator BurstRoutine(BulletData data, float interval)
+    {
+        float timer = interval; // first shot is immediate
+
+        while (GetAmmo(data) > 0)
+        {
+            if (!GameState.IsPaused)
+            {
+                timer += Time.unscaledDeltaTime;
+
+                if (timer >= interval)
+                {
+                    timer -= interval;
+
+                    _ammo[data]--;
+                    Launch(data);
+                    PlayActionAudio();
+                    AlertNearbyEnemies();
+                    SlowMotion.Instance.End();
+                    OnCylinderChanged?.Invoke();
+
+                    if (GetAmmo(data) <= 0) break;
+                }
+            }
+
+            yield return null;
+        }
+
+        StopBurst();
+    }
+
+    /// <summary>
+    /// Stops the burst, if one is running. Unfired rounds stay in the cylinder.
+    /// </summary>
+    public void StopBurst()
+    {
+        if (_burst == null) return;
+
+        StopCoroutine(_burst);
+        _burst = null;
+        owner.ChangeState(Character.State.Normal);
+
+        // Move on if the current slot is now empty
+        if (GetAmmoAt(0) == 0)
+            SelectNextBulletWithAmmo();
+    }
+
+    private void OnDisable() => StopBurst();
 
     public override void Perform()
     {
