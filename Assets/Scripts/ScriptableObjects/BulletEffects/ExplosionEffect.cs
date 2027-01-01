@@ -13,7 +13,7 @@ public class ExplosionEffect : BulletEffect
     public override void Apply(in BulletHitContext ctx)
     {
         _seen.Clear();
-        var hits = Physics.OverlapSphere(ctx.Hit.point, radius, mask, QueryTriggerInteraction.Ignore);
+        var hits = Physics.OverlapSphere(ctx.Hit.point, radius + ctx.BonusRadius, mask, QueryTriggerInteraction.Ignore);
         foreach (var c in hits)
         {
             IDamageable d = c.GetComponentInParent<IDamageable>();

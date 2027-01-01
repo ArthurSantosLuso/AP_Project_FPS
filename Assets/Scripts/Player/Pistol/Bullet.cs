@@ -13,9 +13,11 @@ public class Bullet : MonoBehaviour
 
     private BulletData _data;
 
-    private float timeAlive;
-    private GameObject owner;
-    private Action<Bullet> releaseToPool;
+    private float _timeAlive;
+    private float _bonusDamage;
+    private float _bonusRadius;
+    private GameObject _owner;
+    private Action<Bullet> _releaseToPool;
 
     private void Start()
     {
@@ -29,25 +31,35 @@ public class Bullet : MonoBehaviour
     {
         _data = bulletData;
         transform.SetPositionAndRotation(position, rotation);
-        owner = shooter;
-        releaseToPool = release;
-        timeAlive = 0f;
+        _owner = shooter;
+        _releaseToPool = release;
+        _timeAlive = 0f;
+        _bonusDamage = 0f;
+        _bonusRadius = 0f;
     }
 
     public void SetupBullet(BulletData bulletData, Vector3 position, Quaternion rotation, GameObject shooter)
     {
         _data = bulletData;
         transform.SetPositionAndRotation(position, rotation);
-        owner = shooter;
-        timeAlive = 0f;
+        _owner = shooter;
+        _timeAlive = 0f;
+        _bonusDamage = 0f;
+        _bonusRadius = 0f;
+    }
+
+    public void SetCharge(float bonusDamage, float bonusRadius)
+    {
+        _bonusDamage = bonusDamage;
+        _bonusRadius = bonusRadius;
     }
 
     private void Update()
     {
         if (GameState.IsPaused) return;
 
-        timeAlive += Time.deltaTime;
-        if (timeAlive >= _data.lifetime)
+        _timeAlive += Time.deltaTime;
+        if (_timeAlive >= _data.lifetime)
         {
             Despawn();
             return;
@@ -74,7 +86,7 @@ public class Bullet : MonoBehaviour
             : Physics.Raycast(origin, direction, out hit, distance, _data.hitMask, QueryTriggerInteraction.Ignore);
 
         // Ignore the shooter's own colliders.
-        if (found && owner != null && hit.collider.transform.root == owner.transform.root)
+        if (found && _owner != null && hit.collider.transform.root == _owner.transform.root)
             return false;
 
         return found;
@@ -82,7 +94,7 @@ public class Bullet : MonoBehaviour
 
     private void OnHit(RaycastHit hit)
     {
-        var ctx = new BulletHitContext(hit, owner, _data.damage, _data);
+        var ctx = new BulletHitContext(hit, _owner, _data.damage + _bonusDamage, _data, _bonusDamage);
         foreach(var effect in _data.onHitEffects)
             effect.Apply(ctx);
 
@@ -94,7 +106,7 @@ public class Bullet : MonoBehaviour
 
     private void Despawn()
     {
-        if (releaseToPool != null) releaseToPool(this);
+        if (_releaseToPool != null) _releaseToPool(this);
         else Destroy(gameObject);
     }
 }

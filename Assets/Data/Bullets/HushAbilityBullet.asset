@@ -10,20 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6182acdd820c4eb4baf7bdf305632bcb, type: 3}
-  m_Name: WaterBullet
+  m_Name: HushAbilityBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
-  bulletPrefab: {fileID: 466407327512667719, guid: 8da02e981b033c44c951889c3f9358e5, type: 3}
+  bulletPrefab: {fileID: 466407327512667719, guid: 3cbf8eace98eb8e49a89ef2ad198c35a, type: 3}
   speed: 200
-  damage: 25
-  lifetime: 1.5
+  damage: 0
+  lifetime: 3
   radius: 0.05
-  maxAmmo: 99
-  bulletIcon: {fileID: -2055428587, guid: 2bf483e9079e71b4fb47db4672d80c90, type: 3}
+  maxAmmo: 4
+  bulletIcon: {fileID: -779230255416244904, guid: 2bf483e9079e71b4fb47db4672d80c90, type: 3}
   hitMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 193
   hitEffectPrefab: {fileID: 6905142187129451433, guid: 6be714ef3cbee404e8be9d452748f03d, type: 3}
   onHitEffects:
-  - {fileID: 11400000, guid: 2b769e8269a74e846a1572ca6eca57fc, type: 2}
-  - {fileID: 11400000, guid: cdeb975f82fae1f7a9dbaff412644fe5, type: 2}
-  ability: {fileID: 11400000, guid: 1e1f52cff57d67b49aeb1c1142190d07, type: 2}
+  - {fileID: 11400000, guid: e172d8295e047f64a8fee2f8b0e42129, type: 2}
+  ability: {fileID: 11400000, guid: 8bde26977bdb85f4081a94f3e2bbbeb0, type: 2}

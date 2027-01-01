@@ -41,7 +41,13 @@ public class BulletAbilityCaster : Ability
 
         if (!IsCharging) return;
 
-        _bullet = null;
+        BulletAbility ability = _bullet.ability;
+
+        if (ability.FiresOnRelease && !GameState.IsPaused && _heldTime >= ability.MinHoldTime)
+            Release();
+        else StopCharging();
+
+            _bullet = null;
         owner.ChangeState(Character.State.Normal);
     }
 
@@ -60,32 +66,45 @@ public class BulletAbilityCaster : Ability
         // The cylinder changed while charging 
         if (revolver.GetBulletAt(0) != _bullet)
         {
-            Cancel();
+            StopCharging();
             return;
         }
 
         _heldTime += Time.unscaledDeltaTime;
-        if (Progress >= 1f) Release();
+        if (!_bullet.ability.FiresOnRelease && Progress >= 1f) Release();
     }
 
     private void Release()
     {
         if (!CanAttack())
         {
-            Cancel();
+            StopCharging();
             PlayActionFailedAudio();
             return;
         }
 
-        var context = new AbilityContext(owner, revolver, _bullet);
+        var context = new AbilityContext(owner, revolver, _bullet, _heldTime);
         BulletAbility ability = _bullet.ability;
         // Back to normal before the ammo changes
-        Cancel();
+        StopCharging();
 
         revolver.ConsumeAmmo(ability.ammoCost);
         ability.Activate(context);
         PlayActionAudio();
     }
 
-    private void OnDisable() => Cancel();
+
+    private void StopCharging()
+    {
+        if (!IsCharging) return;
+
+        _bullet = null;
+        owner.ChangeState(Character.State.Normal);
+    }
+
+    private void OnDisable()
+    {
+        revolver.StopBurst();
+        StopCharging();
+    }
 }

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6182acdd820c4eb4baf7bdf305632bcb, type: 3}
-  m_Name: FireBullet
+  m_Name: CinderBullet
   m_EditorClassIdentifier: Assembly-CSharp::BulletData
   bulletPrefab: {fileID: 466407327512667719, guid: 6728c42c32fb49e42b2f77cf8db98737, type: 3}
   speed: 200
@@ -27,3 +27,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2b769e8269a74e846a1572ca6eca57fc, type: 2}
   - {fileID: 11400000, guid: 041a65db6d907094e827819a6b0d305a, type: 2}
   - {fileID: 11400000, guid: cdeb975f82fae1f7a9dbaff412644fe5, type: 2}
+  ability: {fileID: 11400000, guid: 1bb0a08f49350104ca4efe9f71b4366b, type: 2}

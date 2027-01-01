@@ -31,9 +31,9 @@ public class RevolverShot : Ability, IAmmoReceiver
 
     public Transform AbsorbPoint => absorbPoint != null ? absorbPoint : transform;
 
-    private float                       _nextFireTime;
-    private Coroutine                   _burst;
-    private List<BulletData>            _slots = new List<BulletData>();
+    private float _nextFireTime;
+    private Coroutine _burst;
+    private List<BulletData> _slots = new List<BulletData>();
     private Dictionary<BulletData, int> _ammo = new Dictionary<BulletData, int>();
 
     public event Action OnCylinderChanged;
@@ -75,14 +75,17 @@ public class RevolverShot : Ability, IAmmoReceiver
         return dir.sqrMagnitude > 0.001f ? Quaternion.LookRotation(dir) : shotPoint.rotation;
     }
 
-    private void Launch(BulletData data)
+    private Bullet Launch(BulletData data)
     {
+        // Call Method to trigger VFX
         shootVFX.TriggerVFX();
 
         // Instantiate and store bullet game object
         GameObject go = Instantiate(data.bulletPrefab);
         // Setup the bullet
-        go.GetComponent<Bullet>().SetupBullet(data, shotPoint.position, GetShotRotation(), gameObject);
+        Bullet bullet = go.GetComponent<Bullet>();
+        bullet.SetupBullet(data, shotPoint.position, GetShotRotation(), gameObject);
+        return bullet;
     }
 
     /// <summary>
@@ -94,7 +97,7 @@ public class RevolverShot : Ability, IAmmoReceiver
         BulletData bulletData = _slots[0];
         // The slot stays in the cylinder even at 0
         _ammo[bulletData]--;
-        
+
         Launch(bulletData);
 
         if (_ammo[bulletData] <= 0)
@@ -106,6 +109,16 @@ public class RevolverShot : Ability, IAmmoReceiver
     public void FireProjectile(BulletData projectile)
     {
         Launch(projectile);
+        AlertNearbyEnemies();
+        SlowMotion.Instance.End();
+    }
+
+    /// <summary>
+    /// Fires one bullet with extra damage and area.
+    /// </summary>
+    public void FireCharged(BulletData data, float bonusDamage, float bonusRadius)
+    {
+        Launch(data).SetCharge(bonusDamage, bonusRadius);
         AlertNearbyEnemies();
         SlowMotion.Instance.End();
     }
@@ -192,7 +205,7 @@ public class RevolverShot : Ability, IAmmoReceiver
             // Just play audio when out of ammo
             if (GetAmmoAt(0) == 0)
                 PlayActionFailedAudio();
-            
+
             Debug.Log("Cant shot!");
         }
     }
@@ -204,7 +217,7 @@ public class RevolverShot : Ability, IAmmoReceiver
         if (owner.CharacterState == Character.State.UsingAbility) return false;
         // Player cannot shot if has no ammo or the time for next shot is not full yet
         if (Time.unscaledTime < _nextFireTime || GetAmmoAt(0) < 1) return false;
-        else return true; 
+        else return true;
     }
 
     public void ConsumeAmmo(int amount)

@@ -25,7 +25,9 @@ public static class BulletDamage
         float mult = GetMultiplier(target, bullet);
         if (mult <= 0f) return false;
 
-        damageable.Damage(baseDamage *  mult);
+        Debug.Log($"Damage: {baseDamage * mult}");
+
+        damageable.Damage(baseDamage * mult);
         return true;
     }
 }

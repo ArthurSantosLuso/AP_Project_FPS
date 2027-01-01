@@ -8,6 +8,12 @@ public abstract class BulletAbility : ScriptableObject
     [Min(0f)] public int ammoCost = 1;
     public List<AbilityRequirement> requirements = new();
 
+    /// <summary>
+    /// True: Fires when the key is released. False: Fires when the hold time is complete
+    /// </summary>
+    public virtual bool FiresOnRelease => false;
+    public virtual float MinHoldTime => 0f;
+
     public virtual bool CanActivate(AbilityContext ctx)
     {
         if (ctx.Revolver.GetAmmo(ctx.Bullet) < ammoCost) return false;
@@ -18,5 +24,5 @@ public abstract class BulletAbility : ScriptableObject
         return true;
     }
 
-    public abstract void Activate(AbilityContext context);
+    public abstract void Activate(AbilityContext ctx);
 }
